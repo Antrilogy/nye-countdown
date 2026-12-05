@@ -561,11 +561,44 @@
   
 :root{--text-main:#f4f3ff;--text-muted:#b5b5ca}html{scroll-behavior:smooth}body{background:#090a15;color:var(--text-main)}.app{background:transparent;box-shadow:none;max-width:1150px}header{padding:2rem 0}header h1{font-size:clamp(2.4rem,7vw,5rem);line-height:.98;letter-spacing:-.055em;max-width:800px}header p{font-size:1rem;max-width:600px}.badge-pill,.pill{background:#202136;color:#d9d5f4;border:0}.sections{display:flex;gap:1.2rem;border-bottom:1px solid #33334a;padding:1rem 0;position:sticky;top:0;background:#090a15;z-index:10}.sections a{color:#eee;text-decoration:none;font-weight:650}.year-nav button{background:#202136;color:#fff;border:1px solid #41415b;min-height:44px}.year-nav button.active{background:#d8c4ff;color:#181025;border-color:#d8c4ff;box-shadow:none}.year-nav button:hover{background:#56506b;color:white}.year-hero{background:linear-gradient(125deg,#29204e,#141629);border:1px solid #51466e;padding:1.6rem}.year-heading-title{font-size:clamp(1.5rem,4vw,2.5rem)}.theme-label{background:#35304d;color:#ddd}.theme-label strong{color:white}.winner-card{background:#2b2432;border:1px solid #8a7245;padding:1.2rem}.winner-tag{color:#f8cf75}.winner-song{font-size:1.5rem;color:#fff}.table-wrapper,.hof-card,.player-panel,.player-panel-header,.player-table{background:#171827;border-color:#36364c}thead th,.player-table thead th{background:#222337;color:#c5c4da;border-color:#36364c}tbody td,.player-table td{border-color:#303047}tbody tr:nth-child(even) td,.player-table tbody tr:nth-child(even) td{background:#1c1d30}tbody tr:hover td,.player-table tbody tr:hover td{background:#282943}td.rank,td.total,td.small-num{color:#eee}.player-link{color:#c6b5ff}.player-link:hover{color:white}.sort-block select,.player-panel-close{background:#222337;color:white;border-color:#484862;min-height:40px}.gallery-section,.hall-of-fame{border-color:#36364c}.hof-card{padding:1rem}.hof-year{color:#f8cf75}.hof-song{font-size:1.1rem}.hof-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.gallery-header h2,.hall-of-fame h2{font-size:1.6rem}.player-panel{border-color:#36364c}.player-panel-body{overflow:auto}.year-nav,.year-hero,.gallery-section,.hall-of-fame{scroll-margin-top:80px}.gallery-empty{padding:1rem;border:1px dashed #484862;border-radius:12px}.player-link{min-height:32px}
 @media(max-width:650px){.app{margin:0;padding:1rem}.sections{gap:1rem;font-size:.9rem}header{padding:1.5rem 0}.year-nav{flex-wrap:nowrap;overflow:auto;padding-bottom:8px}.year-nav button{flex-shrink:0}.year-hero{padding:1rem}.table-scroll{overflow:visible}.table-scroll table{min-width:0;display:block}.table-scroll thead{display:none}.table-scroll tbody{display:block}.table-scroll tr{display:grid;grid-template-columns:36px minmax(0,1fr) 48px;gap:0 8px;padding:12px 10px;border-bottom:1px solid #36364c;cursor:pointer}.table-scroll td{padding:0;border:0;background:transparent!important}.table-scroll .rank{grid-column:1;grid-row:1 / 3;align-self:center;font-size:1.2rem}.table-scroll .song-title{grid-column:2;grid-row:1;font-size:1rem}.song-title .artist{display:block;margin:3px 0!important}.table-scroll .player{grid-column:2;grid-row:2}.table-scroll .total{grid-column:3;grid-row:1 / 3;align-self:center;font-size:1.1rem}.table-scroll .total:after{content:'pts';display:block;font-size:.65rem;color:#aaa}.table-scroll .small-num{display:none}.table-scroll .expanded{grid-template-columns:repeat(4,minmax(0,1fr))}.table-scroll .expanded .rank{grid-column:1}.table-scroll .expanded .song-title,.table-scroll .expanded .player{grid-column:2 / 4}.table-scroll .expanded .total{grid-column:4}.table-scroll .expanded .small-num{display:block;grid-row:3;padding-top:10px}.table-scroll .small-num:before{display:block;color:#b5b5ca;font-size:.7rem}.table-scroll td:nth-child(4):before{content:'3-point votes'}.table-scroll td:nth-child(5):before{content:'2-point votes'}.table-scroll td:nth-child(6):before{content:'1-point votes'}.table-scroll td:nth-child(7):before{content:'0-point votes'}.player-table{font-size:.72rem}.player-table th,.player-table td{padding:.3rem}.hof-grid{grid-template-columns:1fr 1fr;gap:.5rem}.hof-card{padding:.7rem}}
+
+[hidden]{display:none!important}.app{max-width:1120px}header{padding:1rem 0}header h1{font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.035em;text-transform:none}header p,.badges{display:none}.sections{margin-bottom:1.5rem;gap:1.5rem}.sections a{padding:.65rem 0;white-space:nowrap;color:#aaa9c1}.sections a[aria-current]{color:#fff;border-bottom:3px solid #c4b5fd}.home-hero{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;padding:clamp(20px,5vw,48px);border:1px solid #4b3c69;border-radius:24px;background:radial-gradient(ellipse at top right,#523779,#17162c 65%)}.eyebrow{font-size:.72rem;letter-spacing:.15em;font-weight:800;color:#c4b5fd}.home-hero h2{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.06em;margin:20px 0}.home-hero em{color:#d9c5ff;font-style:normal}.home-hero p{color:#c8c4dc;line-height:1.6}.primary{background:#d9c5ff;color:#1b1230;border:0;border-radius:12px;padding:14px 18px;font-weight:800;cursor:pointer;min-height:48px}.home-winner{background:#151323a8;border:1px solid #756144;border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.home-winner .eyebrow{color:#f5d38a}.home-winner h3{font-size:1.6rem;margin:10px 0 0}.home-winner p{margin:4px 0}.home-winner strong{color:#f5d38a;margin-top:10px}.record-art{margin:16px 0 0;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;font-size:2rem;color:#f5d38a;background:repeating-radial-gradient(circle,#302b3c 0 3px,#181725 4px 7px);border:2px solid #655b70}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stats div{background:#171827;border:1px solid #34344c;border-radius:14px;padding:18px;display:flex;flex-direction:column}.stats strong{font-size:2rem}.stats span{color:#b5b5ca;font-size:.85rem}.section-title{margin:32px 0 16px}.year-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.year-card{position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0;padding:20px;border:1px solid #41415a;border-top:3px solid var(--year-accent);background:#191a2c;color:white;border-radius:16px;cursor:pointer;font:inherit}.year-card:hover{background:#282940}.year-card strong{font-size:2rem;color:var(--year-accent)}.year-card small{color:#b5b5ca;line-height:1.4}.year-icon{font-size:1.7rem}.year-arrow{position:absolute;right:16px;top:20px;color:var(--year-accent)}.year-hero{border-top:3px solid var(--year-accent)}.podium-section{margin:28px 0}.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;align-items:end}.podium-card{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:20px 12px;border:1px solid var(--medal);border-radius:18px;background:linear-gradient(160deg,#282739,#171827);min-height:220px}.place-1{--medal:#f5d38a;grid-column:2;grid-row:1;min-height:250px}.place-2{--medal:#cbd5e1;grid-column:1;grid-row:1}.place-3{--medal:#e3a77c;grid-column:3;grid-row:1}.podium-card .eyebrow,.podium-card strong{color:var(--medal)}.podium-card h3{margin:0;font-size:1.1rem;overflow-wrap:anywhere}.podium-card strong{font-size:1.7rem;margin-top:auto}.podium-card small{font-size:.75rem}.medal{font-size:2rem}.podium-artist{color:#b5b5ca;font-size:.8rem}.score-track{display:block;width:100%;min-width:48px;height:4px;background:#39394e;border-radius:5px;margin-top:5px}.score-track i{display:block;height:100%;background:var(--year-accent);border-radius:5px}.table-scroll tbody tr:nth-child(-n+3) .rank{font-weight:800}.player-summary{padding:12px;background:#25243b;border-radius:10px;color:#e0d4ff}.player-table{table-layout:fixed;overflow-wrap:anywhere}.player-table th:nth-child(1),.player-table th:nth-child(2){width:16%}.gallery-header select{background:#222337;color:white;border:1px solid #484862;border-radius:8px;padding:10px}.sections a:focus-visible,button:focus-visible{outline:2px solid #f5d38a;outline-offset:3px}
+@media(max-width:650px){.sections{gap:0;justify-content:space-between;font-size:.85rem}.home-hero{grid-template-columns:1fr;gap:18px;padding:20px}.home-winner{padding:18px}.stats{gap:6px}.stats div{padding:12px 8px}.stats strong{font-size:1.5rem}.stats span{font-size:.72rem}.year-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.year-card{padding:14px}.podium{gap:6px}.podium-card{padding:12px 5px;min-height:200px}.place-1{min-height:225px}.podium-card h3{font-size:.86rem}.podium-card .eyebrow{font-size:.6rem;letter-spacing:.05em}.podium-artist{font-size:.68rem}.podium-card strong{font-size:1.25rem}.podium-card .player-link{font-size:.8rem;overflow-wrap:anywhere;max-width:100%}.score-track{min-width:0}.table-scroll .total:after{content:'pts'}.table-scroll .expanded .rank{grid-column:1}.table-scroll .expanded .small-num{grid-column:auto}.hof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .sections{flex-wrap:wrap}.songlist-controls{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.songlist-controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:120px;color:var(--text-muted);font-size:.85rem}.songlist-controls input,.songlist-controls select{width:100%;min-height:44px;padding:10px;border:1px solid #414158;border-radius:10px;background:#202035;color:#fff;font:inherit}.songlist-table table{min-width:0}.songlist-table td{overflow-wrap:anywhere}.songlist-table .player-link{min-height:44px}.songlist-intro,#songlist-count{color:var(--text-muted)}@media(max-width:650px){.songlist-controls label:first-child{flex-basis:100%}.songlist-table thead{display:none}.songlist-table table,.songlist-table tbody{display:block}.songlist-table tr{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:12px;margin-bottom:8px;background:#19192b;border-radius:12px}.songlist-table td{display:block!important;background:transparent!important;border:0;padding:3px 5px;text-align:left!important}.songlist-table td:first-child,.songlist-table td:nth-child(2){grid-column:1/-1}.songlist-table td:first-child{font-weight:700;font-size:1rem}.songlist-table td:nth-child(2){color:var(--text-muted)}.songlist-table td:nth-child(4):before{content:'Year: '}.songlist-table td:nth-child(5):before{content:'Rank: '}}
+
+.songlist-table td{padding:5px 8px;line-height:1.25}.songlist-table .player-link{min-height:28px;padding:3px 0}.songlist-table th{padding:8px}.hall-of-fame .section-title{margin-top:32px}
+@media(max-width:650px){.songlist-table tr{padding:7px 9px;margin-bottom:4px;gap:0 8px;border-radius:7px;grid-template-columns:minmax(0,1fr) auto auto}.songlist-table td{padding:1px 0;font-size:.78rem;line-height:1.3}.songlist-table td:first-child{font-size:.9rem}.songlist-table td:nth-child(2){font-size:.78rem}.songlist-table .player-link{min-height:28px}.songlist-table td:nth-child(4),.songlist-table td:nth-child(5){align-self:center}}
+.songlist-song{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}.songlist-award{flex:none;font-size:1.15rem;line-height:1.2}.back-years{display:inline-block;color:#c4b5fd;padding:12px 0;text-decoration:none;font-weight:600}.archive-intro{color:var(--text-muted);margin-bottom:20px}
+
+#champions .hof-grid{display:block;border:1px solid #36364c;border-radius:12px;overflow:hidden;background:#171827;margin-top:14px}
+.honour-row{display:grid;grid-template-columns:85px minmax(100px,1fr) minmax(0,2fr);align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid #36364c}.honour-row:last-child{border-bottom:0}.honour-year{font-size:1.25rem;font-weight:800;color:#f8cf75;font-variant-numeric:tabular-nums}.honour-player{text-align:left;font-weight:700;font-size:1rem;justify-self:start;overflow-wrap:anywhere}.honour-song{display:flex;flex-direction:column;gap:2px;font-size:.9rem;overflow-wrap:anywhere}.honour-song small{color:var(--text-muted);font-size:.78rem}#spoon-grid .honour-year{color:#d5b59a}#champions>p{color:var(--text-muted)!important}
+@media(max-width:480px){.honour-row{grid-template-columns:54px minmax(0,1fr);gap:0 12px;padding:8px 12px}.honour-year{grid-row:span 2;font-size:1.1rem;align-self:start;padding-top:6px}.honour-song{grid-column:2;font-size:.84rem}.honour-player{min-height:30px}}
+
+/* Compact year selection tiles */
+.year-cards{grid-template-columns:repeat(auto-fill,minmax(125px,150px));gap:12px;justify-content:start}
+.year-card{aspect-ratio:1;align-items:center;justify-content:center;text-align:center;padding:10px;gap:5px;border-radius:14px}
+.year-card strong{font-size:1.65rem;line-height:1.1}
+.year-card .year-icon{font-size:1.8rem;line-height:1.2}
+.year-card>span:not(.year-icon){font-size:.78rem;line-height:1.25;overflow-wrap:anywhere}
+.year-card:focus-visible{outline:2px solid var(--year-accent);outline-offset:3px}
+@media(max-width:650px){.year-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.year-card{padding:6px;gap:4px}.year-card strong{font-size:1.35rem}.year-card .year-icon{font-size:1.45rem}.year-card>span:not(.year-icon){font-size:.7rem}}
+@media(max-width:340px){.year-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.home-hero{padding:clamp(18px,3vw,32px);gap:20px}.home-hero h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.05em;margin:12px 0}.home-winner{padding:16px}.home-winner .record-art{display:none}.home-hero p{margin:10px 0 16px}.sections{margin-top:0}.home-winner h3{font-size:1.3rem}@media(max-width:650px){.home-hero{gap:12px;padding:18px}.home-winner{padding:12px}.home-hero h1{font-size:clamp(2rem,8vw,3rem)}}
+
+.home-hero{display:block;padding:clamp(14px,2.5vw,24px)}.home-hero h1{font-size:clamp(1.65rem,4vw,3rem);margin:8px 0;line-height:1.12}.home-hero p{margin:0;font-size:.9rem;line-height:1.4}#home-page .section-title{margin:20px 0 12px}
+
+.player-archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:16px}
+.player-archive-grid .player-link{display:block;width:100%;min-height:44px;padding:8px 6px;border:1px solid #41405b;border-radius:10px;background:#242337;color:#e4d9ff;text-decoration:none;text-align:center;font-weight:600;font-size:.88rem;overflow-wrap:anywhere}
+.player-archive-grid .player-link:hover,.player-archive-grid .player-link:focus-visible{background:#393052;border-color:#c4b5fd;color:#fff}
+@media(max-width:480px){.player-archive-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.player-archive-grid .player-link{font-size:.82rem}}
+
+.sort-heading{display:inline-flex;align-items:center;justify-content:inherit;gap:4px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:5px 0;text-align:inherit;white-space:normal}.sort-arrow{font-size:.72em;opacity:.55}th[aria-sort="ascending"] .sort-arrow,th[aria-sort="descending"] .sort-arrow{opacity:1;color:#c4b5fd}.sort-heading:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}.sort-heading:hover{color:#c4b5fd}
+@media(max-width:650px){.table-scroll .sortable-table thead,.songlist-table .sortable-table thead{display:block;margin-bottom:8px}.table-scroll .sortable-table thead tr,.songlist-table .sortable-table thead tr{display:flex;flex-wrap:wrap;gap:5px;padding:0;background:transparent;border:0;margin:0}.table-scroll .sortable-table thead th,.songlist-table .sortable-table thead th{display:block!important;width:auto!important;padding:0;background:transparent;border:0;position:static}.table-scroll .sort-heading,.songlist-table .sort-heading{padding:7px 9px;border:1px solid #414158;border-radius:7px;background:#202035;font-size:.75rem;min-height:34px}.player-table .sort-heading{gap:2px;font-size:.72rem}}
 </style>
 </head>
 <body>
   <div class="app">
-    <header>
+    <header hidden>
       <h1>NYE Song Countdown Archive</h1>
       <p>
         A history of the family New Year’s Eve song battles – scroll back through the years,
@@ -583,7 +616,10 @@
       </div>
     </header>
 
-    <nav class="sections"><a href="#archive">Countdowns</a><a href="#memories">Memories</a><a href="#champions">Champions</a></nav><nav class="year-nav" id="year-nav"></nav>
+    <nav class="sections" aria-label="Main navigation"><a href="#home">Home</a><a href="#memories">Memories</a><a href="#champions">Hall of Fame</a><a href="#songlist">Songlist</a></nav>
+<section id="home-page"><div class="home-hero"><div><div class="eyebrow">THE FAMILY TRADITION · SINCE 2019</div><h1>New Year's Eve <em>Countdown</em></h1><p>Seven years of music, memories and friendly family rivalry.</p></div></div><h2 class="section-title">Countdowns</h2><div class="year-cards" id="home-years"></div><h2 class="section-title">Player Archives</h2><div class="player-archive-grid" id="home-players" aria-label="Player archives"></div></section>
+
+<div id="archive-page"><a class="back-years" href="#home">← All countdowns</a><nav class="year-nav" id="year-nav"></nav>
 
     <section class="year-hero" id="archive">
       <div>
@@ -596,7 +632,7 @@
         </div>
         <div class="theme-label">
           <span>Theme:</span>
-          <strong id="theme-name">Beach / Survivor</strong>
+          <strong id="theme-name">Survivor</strong>
         </div>
       </div>
       <aside class="winner-card" id="winner-card">
@@ -608,15 +644,6 @@
     </section>
 
     <section class="panel-row">
-      <div class="sort-block">
-        <span>Sort by:</span>
-        <select id="sort-select">
-          <option value="rank">Rank (countdown order)</option>
-          <option value="totalDesc">Total points (highest–lowest)</option>
-          <option value="playerAsc">Player (A–Z)</option>
-          <option value="songAsc">Song title (A–Z)</option>
-        </select>
-      </div>
       <div class="pill" id="year-summary">Year summary</div>
     </section>
 
@@ -645,6 +672,7 @@
       </p>
     </section>
 
+    </div>
     <!-- Gallery per year -->
     <section class="gallery-section" id="memories">
       <div class="gallery-header">
@@ -656,12 +684,14 @@
     </section>
 
     <section class="hall-of-fame" id="champions">
-      <h2>Hall of Fame – Midnight Champions</h2>
+      <h2>🏆 Midnight Champions</h2>
       <p style="margin:0; font-size:0.83rem; color:#6b7280;">
-        Every song that has earned the precious pre-midnight slot.
+        The winning player and song from each year.
       </p>
       <div class="hof-grid" id="hof-grid"></div>
+      <h2 class="section-title">🥄 Wooden Spoon</h2><p class="songlist-intro">The players and songs that finished last each year.</p><div class="hof-grid" id="spoon-grid"></div>
     </section>
+<section id="songlist" hidden><h2>Songlist</h2><p class="songlist-intro">Every song selection across the years. Search, sort or tap a player to explore their history.</p><div class="songlist-controls"><label>Search<input id="song-search" type="search" placeholder="Song, artist or player…"></label></div><p id="songlist-count" aria-live="polite"></p><div class="songlist-table"><table><thead><tr><th>Song</th><th>Artist</th><th>Player</th><th>Year</th><th>Rank</th></tr></thead><tbody id="songlist-body"></tbody></table></div></section>
   </div>
 
   <!-- Player History Panel -->
@@ -683,7 +713,6 @@
               <th>Rank</th>
               <th>Song</th>
               <th>Artist</th>
-              <th>Total</th>
             </tr>
           </thead>
           <tbody id="player-table-body"></tbody>
@@ -694,12 +723,12 @@
 
   <script>
     const countdownData = {
-2025: [{"rank": 1, "player": "Josh", "song": "Blame it on the Boogie", "artist": "The Jacksons", "pts3": 18, "pts2": 12, "pts1": 10, "pts0": 1, "total": 88}, {"rank": 2, "player": "Shantai", "song": "Unwritten", "artist": "Natasha Bedingfield", "pts3": 18, "pts2": 12, "pts1": 9, "pts0": 2, "total": 87}, {"rank": 3, "player": "Jenny", "song": "APT", "artist": "Bruno Mars & Rose", "pts3": 14, "pts2": 18, "pts1": 8, "pts0": 1, "total": 86}, {"rank": 4, "player": "Jessica", "song": "Don't Stop Believing", "artist": "Journey", "pts3": 16, "pts2": 15, "pts1": 8, "pts0": 2, "total": 86}, {"rank": 5, "player": "Teresa", "song": "It's My Life", "artist": "Bon Jovi", "pts3": 21, "pts2": 7, "pts1": 8, "pts0": 5, "total": 85}, {"rank": 6, "player": "Domenic", "song": "Untouched", "artist": "The Veronicas", "pts3": 18, "pts2": 12, "pts1": 7, "pts0": 4, "total": 85}, {"rank": 7, "player": "Amanda", "song": "Take Me Home, Country Roads", "artist": "John Denver", "pts3": 15, "pts2": 15, "pts1": 7, "pts0": 4, "total": 82}, {"rank": 8, "player": "Joe", "song": "Boogie Wonderland", "artist": "Earth, Wind and Fire", "pts3": 15, "pts2": 12, "pts1": 12, "pts0": 2, "total": 81}, {"rank": 9, "player": "Eva", "song": "I Love Rock N Roll", "artist": "Joan Jett & The Blackhearts", "pts3": 12, "pts2": 18, "pts1": 8, "pts0": 3, "total": 80}, {"rank": 10, "player": "Anthony", "song": "We Are the World", "artist": "USA For Africa", "pts3": 17, "pts2": 10, "pts1": 8, "pts0": 6, "total": 79}, {"rank": 11, "player": "Joey", "song": "Ice Ice Baby", "artist": "Vanilla Ice", "pts3": 14, "pts2": 13, "pts1": 9, "pts0": 5, "total": 77}, {"rank": 12, "player": "Alycia", "song": "Defying Gravity", "artist": "Ariana Grande & Cynthia Erivo (Wicked)", "pts3": 13, "pts2": 14, "pts1": 9, "pts0": 5, "total": 76}, {"rank": 13, "player": "Emily", "song": "Yellow", "artist": "Coldplay", "pts3": 14, "pts2": 12, "pts1": 10, "pts0": 5, "total": 76}, {"rank": 14, "player": "Beau", "song": "What About Me", "artist": "Shannon Noll", "pts3": 17, "pts2": 6, "pts1": 12, "pts0": 6, "total": 75}, {"rank": 15, "player": "Cathy", "song": "Crocodile Rock", "artist": "Elton John", "pts3": 13, "pts2": 9, "pts1": 12, "pts0": 7, "total": 69}, {"rank": 16, "player": "Melissa", "song": "Be My Lover", "artist": "La Bouche", "pts3": 9, "pts2": 13, "pts1": 14, "pts0": 5, "total": 67}, {"rank": 17, "player": "Elliot", "song": "From this Moment", "artist": "Shania Twain", "pts3": 9, "pts2": 11, "pts1": 17, "pts0": 4, "total": 66}, {"rank": 18, "player": "Fusco", "song": "Man I Need", "artist": "Olivia Dean", "pts3": 13, "pts2": 8, "pts1": 11, "pts0": 9, "total": 66}, {"rank": 19, "player": "Bailey", "song": "I Aint Worried", "artist": "OneRepublic", "pts3": 8, "pts2": 14, "pts1": 10, "pts0": 9, "total": 62}, {"rank": 20, "player": "Lisa", "song": "Love Today", "artist": "Mika", "pts3": 7, "pts2": 15, "pts1": 11, "pts0": 8, "total": 62}, {"rank": 21, "player": "Sebastian", "song": "I Want Candy", "artist": "Aaron Carter", "pts3": 6, "pts2": 9, "pts1": 20, "pts0": 6, "total": 56}, {"rank": 22, "player": "Alessandra", "song": "Liar", "artist": "Jelly Roll", "pts3": 11, "pts2": 4, "pts1": 13, "pts0": 13, "total": 54}, {"rank": 23, "player": "Cos", "song": "Drive", "artist": "The Cars", "pts3": 10, "pts2": 7, "pts1": 9, "pts0": 15, "total": 53}, {"rank": 24, "player": "Tony", "song": "Addicted to Love", "artist": "Robert Palmer", "pts3": 3, "pts2": 12, "pts1": 14, "pts0": 12, "total": 47}, {"rank": 25, "player": "Kayla", "song": "Lady Bump", "artist": "Kath N Kim", "pts3": 6, "pts2": 7, "pts1": 15, "pts0": 13, "total": 47}, {"rank": 26, "player": "Simon", "song": "If I Could", "artist": "1927", "pts3": 7, "pts2": 6, "pts1": 13, "pts0": 15, "total": 46}, {"rank": 27, "player": "Ludy", "song": "Panama", "artist": "Van Halen", "pts3": 6, "pts2": 7, "pts1": 12, "pts0": 16, "total": 44}, {"rank": 28, "player": "Johnny", "song": "Amen", "artist": "For King + Country", "pts3": 6, "pts2": 6, "pts1": 13, "pts0": 16, "total": 43}, {"rank": 29, "player": "Jude", "song": "Espresso Macchiato", "artist": "Tommy Cash", "pts3": 7, "pts2": 6, "pts1": 9, "pts0": 19, "total": 42}, {"rank": 30, "player": "Michael", "song": "Tick Tick Boom", "artist": "The Hives", "pts3": 3, "pts2": 11, "pts1": 10, "pts0": 17, "total": 41}, {"rank": 31, "player": "Harper", "song": "Good Day", "artist": "Forest Frank", "pts3": 3, "pts2": 7, "pts1": 15, "pts0": 16, "total": 38}, {"rank": 32, "player": "Marlie", "song": "Evermore", "artist": "Dan Stevens (Beauty & the Beast)", "pts3": 4, "pts2": 6, "pts1": 12, "pts0": 19, "total": 36}, {"rank": 33, "player": "Isaac", "song": "Euro Neuro", "artist": "Rambo Amadeus", "pts3": 2, "pts2": 5, "pts1": 13, "pts0": 21, "total": 29}, {"rank": 34, "player": "Jaxx", "song": "He Always Wins", "artist": "Anthony Brown & Group therAPy", "pts3": 3, "pts2": 3, "pts1": 14, "pts0": 21, "total": 29}, {"rank": 35, "player": "Mia", "song": "Who Did Swallow Jonah?", "artist": "Listener Kids", "pts3": 4, "pts2": 3, "pts1": 10, "pts0": 24, "total": 28}, {"rank": 36, "player": "Cassandra", "song": "Turnstile Love Connection", "artist": "Turnstile", "pts3": 3, "pts2": 3, "pts1": 12, "pts0": 23, "total": 27}, {"rank": 37, "player": "Evie", "song": "Gabby's Dollhouse World", "artist": "Gabby's Dollhouse", "pts3": 2, "pts2": 2, "pts1": 12, "pts0": 25, "total": 22}],
+2025: [{"rank": 1, "player": "Josh", "song": "Blame it on the Boogie", "artist": "The Jacksons", "pts3": 18, "pts2": 12, "pts1": 10, "pts0": 1, "total": 88}, {"rank": 2, "player": "Shantai", "song": "Unwritten", "artist": "Natasha Bedingfield", "pts3": 18, "pts2": 12, "pts1": 9, "pts0": 2, "total": 87}, {"rank": 3, "player": "Jessica", "song": "Don't Stop Believing", "artist": "Journey", "pts3": 16, "pts2": 15, "pts1": 8, "pts0": 2, "total": 86}, {"rank": 4, "player": "Jenny", "song": "APT", "artist": "Bruno Mars & Rose", "pts3": 14, "pts2": 18, "pts1": 8, "pts0": 1, "total": 86}, {"rank": 5, "player": "Teresa", "song": "It's My Life", "artist": "Bon Jovi", "pts3": 21, "pts2": 7, "pts1": 8, "pts0": 5, "total": 85}, {"rank": 6, "player": "Domenic", "song": "Untouched", "artist": "The Veronicas", "pts3": 18, "pts2": 12, "pts1": 7, "pts0": 4, "total": 85}, {"rank": 7, "player": "Amanda", "song": "Take Me Home, Country Roads", "artist": "John Denver", "pts3": 15, "pts2": 15, "pts1": 7, "pts0": 4, "total": 82}, {"rank": 8, "player": "Joe", "song": "Boogie Wonderland", "artist": "Earth, Wind and Fire", "pts3": 15, "pts2": 12, "pts1": 12, "pts0": 2, "total": 81}, {"rank": 9, "player": "Eva", "song": "I Love Rock N Roll", "artist": "Joan Jett & The Blackhearts", "pts3": 12, "pts2": 18, "pts1": 8, "pts0": 3, "total": 80}, {"rank": 10, "player": "Anthony", "song": "We Are the World", "artist": "USA For Africa", "pts3": 17, "pts2": 10, "pts1": 8, "pts0": 6, "total": 79}, {"rank": 11, "player": "Josiah", "song": "Ice Ice Baby", "artist": "Vanilla Ice", "pts3": 14, "pts2": 13, "pts1": 9, "pts0": 5, "total": 77}, {"rank": 12, "player": "Emily", "song": "Yellow", "artist": "Coldplay", "pts3": 14, "pts2": 12, "pts1": 10, "pts0": 5, "total": 76}, {"rank": 13, "player": "Alycia", "song": "Defying Gravity", "artist": "Ariana Grande & Cynthia Erivo (Wicked)", "pts3": 13, "pts2": 14, "pts1": 9, "pts0": 5, "total": 76}, {"rank": 14, "player": "Beau", "song": "What About Me", "artist": "Shannon Noll", "pts3": 17, "pts2": 6, "pts1": 12, "pts0": 6, "total": 75}, {"rank": 15, "player": "Cathy", "song": "Crocodile Rock", "artist": "Elton John", "pts3": 13, "pts2": 9, "pts1": 12, "pts0": 7, "total": 69}, {"rank": 16, "player": "Melissa", "song": "Be My Lover", "artist": "La Bouche", "pts3": 9, "pts2": 13, "pts1": 14, "pts0": 5, "total": 67}, {"rank": 17, "player": "Fusco", "song": "Man I Need", "artist": "Olivia Dean", "pts3": 13, "pts2": 8, "pts1": 11, "pts0": 9, "total": 66}, {"rank": 18, "player": "Elliot", "song": "From this Moment", "artist": "Shania Twain", "pts3": 9, "pts2": 11, "pts1": 17, "pts0": 4, "total": 66}, {"rank": 19, "player": "Bailey", "song": "I Aint Worried", "artist": "OneRepublic", "pts3": 8, "pts2": 14, "pts1": 10, "pts0": 9, "total": 62}, {"rank": 20, "player": "Lisa", "song": "Love Today", "artist": "Mika", "pts3": 7, "pts2": 15, "pts1": 11, "pts0": 8, "total": 62}, {"rank": 21, "player": "Sebastian", "song": "I Want Candy", "artist": "Aaron Carter", "pts3": 6, "pts2": 9, "pts1": 20, "pts0": 6, "total": 56}, {"rank": 22, "player": "Alessandra", "song": "Liar", "artist": "Jelly Roll", "pts3": 11, "pts2": 4, "pts1": 13, "pts0": 13, "total": 54}, {"rank": 23, "player": "Cos", "song": "Drive", "artist": "The Cars", "pts3": 10, "pts2": 7, "pts1": 9, "pts0": 15, "total": 53}, {"rank": 24, "player": "Kayla", "song": "Lady Bump", "artist": "Kath N Kim", "pts3": 6, "pts2": 7, "pts1": 15, "pts0": 13, "total": 47}, {"rank": 25, "player": "Tony", "song": "Addicted to Love", "artist": "Robert Palmer", "pts3": 3, "pts2": 12, "pts1": 14, "pts0": 12, "total": 47}, {"rank": 26, "player": "Simon", "song": "If I Could", "artist": "1927", "pts3": 7, "pts2": 6, "pts1": 13, "pts0": 15, "total": 46}, {"rank": 27, "player": "Ludy", "song": "Panama", "artist": "Van Halen", "pts3": 6, "pts2": 7, "pts1": 12, "pts0": 16, "total": 44}, {"rank": 28, "player": "Johnny", "song": "Amen", "artist": "For King + Country", "pts3": 6, "pts2": 6, "pts1": 13, "pts0": 16, "total": 43}, {"rank": 29, "player": "Jude", "song": "Espresso Macchiato", "artist": "Tommy Cash", "pts3": 7, "pts2": 6, "pts1": 9, "pts0": 19, "total": 42}, {"rank": 30, "player": "Michael", "song": "Tick Tick Boom", "artist": "The Hives", "pts3": 3, "pts2": 11, "pts1": 10, "pts0": 17, "total": 41}, {"rank": 31, "player": "Harper", "song": "Good Day", "artist": "Forest Frank", "pts3": 3, "pts2": 7, "pts1": 15, "pts0": 16, "total": 38}, {"rank": 32, "player": "Marlie", "song": "Evermore", "artist": "Dan Stevens (Beauty & the Beast)", "pts3": 4, "pts2": 6, "pts1": 12, "pts0": 19, "total": 36}, {"rank": 33, "player": "Jaxx", "song": "He Always Wins", "artist": "Anthony Brown & Group therAPy", "pts3": 3, "pts2": 3, "pts1": 14, "pts0": 21, "total": 29}, {"rank": 34, "player": "Isaac", "song": "Euro Neuro", "artist": "Rambo Amadeus", "pts3": 2, "pts2": 5, "pts1": 13, "pts0": 21, "total": 29}, {"rank": 35, "player": "Mia", "song": "Who Did Swallow Jonah?", "artist": "Listener Kids", "pts3": 4, "pts2": 3, "pts1": 10, "pts0": 24, "total": 28}, {"rank": 36, "player": "Cassandra", "song": "Turnstile Love Connection", "artist": "Turnstile", "pts3": 3, "pts2": 3, "pts1": 12, "pts0": 23, "total": 27}, {"rank": 37, "player": "Evie", "song": "Gabby's Dollhouse World", "artist": "Gabby's Dollhouse", "pts3": 2, "pts2": 2, "pts1": 12, "pts0": 25, "total": 22}],
       2019: [
         { rank: 1,  player: "Cos",        song: "Africa",                                     artist: "Toto",                  pts3: 18, pts2: 3,  pts1: 0, pts0: 0,  total: 60 },
         { rank: 2,  player: "Joe",        song: "Eye of the Tiger",                           artist: "Survivor",              pts3: 15, pts2: 4,  pts1: 2, pts0: 0,  total: 55 },
         { rank: 3,  player: "Lisa",       song: "Walking On Sunshine",                        artist: "Katrina and the Waves", pts3: 13, pts2: 8,  pts1: 0, pts0: 0,  total: 55 },
-        { rank: 4,  player: "Mum",        song: "Wake Me Up Before You GoGo",                 artist: "Wham",                  pts3: 14, pts2: 5,  pts1: 0, pts0: 2,  total: 52 },
+        { rank: 4,  player: "Teresa",        song: "Wake Me Up Before You GoGo",                 artist: "Wham",                  pts3: 14, pts2: 5,  pts1: 0, pts0: 2,  total: 52 },
         { rank: 5,  player: "Domenic",    song: "I Gotta Feeling",                            artist: "The Black Eyed Peas",   pts3: 11, pts2: 7,  pts1: 1, pts0: 2,  total: 48 },
         { rank: 6,  player: "Eva",        song: "I Will Survive",                             artist: "Gloria Gaynor",         pts3: 10, pts2: 7,  pts1: 1, pts0: 3,  total: 45 },
         { rank: 7,  player: "Jessica",    song: "Yeah!",                                      artist: "Usher",                 pts3: 12, pts2: 3,  pts1: 2, pts0: 4,  total: 44 },
@@ -906,12 +935,12 @@
 
     const yearThemes = {
 2025: {emoji:"🏰",themeName:"Disney",tagline:"A magical midnight – one song takes the crown."},
-      2019: { emoji: "🏝️", themeName: "Beach / Survivor", tagline: "Stranded on the NYE island – only one song gets rescued last." },
-      2020: { emoji: "🦠", themeName: "Covid / Hospital", tagline: "Lockdown party: the only safe place was the dancefloor." },
+      2019: { emoji: "🏝️", themeName: "Survivor", tagline: "Stranded on the NYE island – only one song gets rescued last." },
+      2020: { emoji: "🦠", themeName: "Covid", tagline: "Lockdown party: the only safe place was the dancefloor." },
       2021: { emoji: "🦸‍♂️", themeName: "Marvel", tagline: "Avengers assemble… but only one anthem gets the end-credits scene." },
       2022: { emoji: "🏉", themeName: "AFL", tagline: "Four quarters of chaos, one song takes home the premiership." },
-      2023: { emoji: "🏛️", themeName: "Italian / Rome", tagline: "When in Rome, do as the DJs do – play bangers only." },
-      2024: { emoji: "🐔", themeName: "Farm / Chicken", tagline: "Barnyard bops and chicken-approved choons lead into midnight." }
+      2023: { emoji: "🏛️", themeName: "Italy", tagline: "When in Rome, do as the DJs do – play bangers only." },
+      2024: { emoji: "🐔", themeName: "Farm", tagline: "Barnyard bops and chicken-approved choons lead into midnight." }
     };
 
     /* 
@@ -928,7 +957,8 @@
 
     const years = Object.keys(countdownData).map(y => parseInt(y, 10)).sort((a,b) => a-b);
     let currentYear = Math.max(...years);
-    let currentSort = "rank";
+    let currentSort = "rank", yearDir = 1;
+    let songKey = "song", songDir = 1, playerKey = "year", playerDir = 1, activePlayer = null;
 
     const yearNavEl     = document.getElementById("year-nav");
     const yearEmojiEl   = document.getElementById("year-emoji");
@@ -936,7 +966,7 @@
     const themeNameEl   = document.getElementById("theme-name");
     const yearTaglineEl = document.getElementById("year-tagline");
     const songsBodyEl   = document.getElementById("songs-body");
-    const sortSelectEl  = document.getElementById("sort-select");
+
     const winnerSongEl  = document.getElementById("winner-song");
     const winnerArtistEl= document.getElementById("winner-artist");
     const winnerMetaEl  = document.getElementById("winner-meta");
@@ -985,28 +1015,17 @@
         btn.innerHTML = `<span class="emoji">${meta.emoji || "🎵"}</span><span>${y}</span>`;
         if (y === currentYear) btn.classList.add("active");
         btn.addEventListener("click", () => {
-          currentYear = y;
-          document.querySelectorAll(".year-nav button").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderYear();
+          openYear(y);
         });
         yearNavEl.appendChild(btn);
       });
     }
 
-    function sortSongs(list) {
-      const data = [...list];
-      if (currentSort === "rank") {
-        data.sort((a,b) => (a.rank || 999) - (b.rank || 999));
-      } else if (currentSort === "totalDesc") {
-        data.sort((a,b) => (b.total || 0) - (a.total || 0));
-      } else if (currentSort === "playerAsc") {
-        data.sort((a,b) => (a.player || "").localeCompare(b.player || ""));
-      } else if (currentSort === "songAsc") {
-        data.sort((a,b) => (a.song || "").localeCompare(b.song || ""));
-      }
-      return data;
+    function compareField(a,b,key) {
+      const x=a[key], y=b[key];
+      return typeof x==='number' && typeof y==='number' ? x-y : String(x??'').localeCompare(String(y??''),undefined,{sensitivity:'base',numeric:true});
     }
+    function sortSongs(list) { return [...list].sort((a,b)=>yearDir*compareField(a,b,currentSort)||a.rank-b.rank); }
 
     function renderGallery(year) {
       const items = yearGallery[year] || [];
@@ -1062,6 +1081,7 @@
 
       yearSummaryEl.textContent = `${data.length} song${data.length === 1 ? "" : "s"} in the ${currentYear} countdown`;
 
+      updateHeaders("songs-body",currentSort,yearDir);
       const sorted = sortSongs(data);
       songsBodyEl.innerHTML = "";
       sorted.forEach(entry => {
@@ -1081,7 +1101,7 @@
           <td class="small-num">${entry.pts2 ?? ""}</td>
           <td class="small-num">${entry.pts1 ?? ""}</td>
           <td class="small-num">${entry.pts0 ?? ""}</td>
-          <td class="total">${entry.total ?? ""}</td>
+          <td class="total"><span>${entry.total ?? ""}</span><span class="score-track"><i style="width:${Math.max(0,Math.min(100,100*entry.total/Math.max(1,...data.map(e=>e.total))))}%"></i></span></td>
         `;
         tr.tabIndex = 0; tr.addEventListener("click", e => {if (!e.target.closest("button")) tr.classList.toggle("expanded")}); tr.addEventListener("keydown", e => {if(e.target===tr && (e.key==="Enter" || e.key===" ")) {e.preventDefault();tr.classList.toggle("expanded")}}); songsBodyEl.appendChild(tr);
       });
@@ -1109,41 +1129,26 @@
         winnerMetaEl.textContent = "";
       }
 
+      document.getElementById('archive-page').style.setProperty('--year-accent', colors[currentYear] || '#c4b5fd');
       renderGallery(currentYear);
     }
 
+    function lastSong(year) { return (countdownData[year] || []).filter(e=>e.song && e.song.trim() !== '-').reduce((last,e)=>!last || e.rank>last.rank?e:last,null); }
+    function awardIcon(e) { return e.song && e.song.trim() !== '-' ? (e.rank===1?' 🏆':e.rank===lastSong(e.year)?.rank?' 🥄':'') : ''; }
     function renderHallOfFame() {
-      hofGridEl.innerHTML = "";
-      years.forEach(y => {
-        const data = countdownData[y] || [];
-        if (!data.length) return;
-        let winner = null;
-        data.forEach(e => {
-          if (!winner) winner = e;
-          else {
-            if ((e.total || 0) > (winner.total || 0)) winner = e;
-            else if ((e.total || 0) === (winner.total || 0) && (e.rank || 999) < (winner.rank || 999)) {
-              winner = e;
-            }
-          }
-        });
-        const theme = yearThemes[y] || {};
-        const card = document.createElement("div");
-        card.className = "hof-card";
-        card.innerHTML = `
-          <div class="hof-header">
-            <div class="hof-year">${theme.emoji || "🎵"} ${y}</div>
-            <div class="hof-theme">${(theme.themeName || "").toUpperCase()}</div>
-          </div>
-          <div class="hof-song">${winner.song || "Unknown song"}</div>
-          <div class="hof-meta">
-            ${winner.artist ? `by ${winner.artist}` : ""}
-            ${winner.player ? ` · chosen by ${winner.player}` : ""}
-            ${winner.total != null ? ` · ${winner.total} pts` : ""}
-          </div>
-        `;
-        hofGridEl.appendChild(card);
-      });
+      for (const [id, select] of [['hof-grid', y=>countdownData[y].find(e=>e.rank===1)], ['spoon-grid', lastSong]]) {
+        const list=document.getElementById(id); list.replaceChildren();
+        for(const y of [...years].sort((a,b)=>b-a)) {
+          const e=select(y); if(!e)continue;
+          const row=document.createElement('div'); row.className='honour-row';
+          const year=document.createElement('div'); year.className='honour-year'; year.textContent=y;
+          const player=document.createElement('button'); player.className='player-link honour-player'; player.dataset.player=e.player; player.textContent=e.player;
+          const song=document.createElement('div'); song.className='honour-song';
+          const title=document.createElement('span'); title.textContent=e.song;
+          const artist=document.createElement('small'); artist.textContent=e.artist;
+          song.append(title,artist); row.append(year,player,song); list.append(row);
+        }
+      }
     }
 
     function openPlayerPanel(playerName) {
@@ -1152,6 +1157,8 @@
         return (a.rank || 999) - (b.rank || 999);
       });
 
+      if(activePlayer!==playerName){playerKey='year';playerDir=1;}
+      activePlayer=playerName;
       playerPanelTitle.textContent = playerName;
       if (!songs.length) {
         playerPanelSubtitle.textContent = "No songs found for this player.";
@@ -1165,27 +1172,29 @@
             ? `1 song in ${firstYear}`
             : `${songs.length} songs from ${firstYear}–${lastYear}`;
         playerSummaryEl.textContent =
-          "Showing every song this player has entered in the NYE countdown, with year, rank and total points.";
+          `${songs.filter(e=>e.rank===1).length} wins · ${songs.filter(e=>e.rank<=3).length} podiums · Best finish #${Math.min(...songs.map(e=>e.rank))}`;
 
         playerTableBodyEl.innerHTML = "";
-        songs.forEach(entry => {
+        [...songs].sort((a,b)=>playerDir*compareField(a,b,playerKey)||a.year-b.year||a.rank-b.rank).forEach(entry => {
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${entry.year}</td>
             <td class="num">#${entry.rank ?? "–"}</td>
-            <td>${entry.song || ""}</td>
+            <td>${entry.song || ""}${awardIcon(entry)}</td>
             <td>${entry.artist || ""}</td>
-            <td class="num">${entry.total ?? ""}</td>
+
           `;
           playerTableBodyEl.appendChild(tr);
         });
       }
 
+      updateHeaders("player-table-body",playerKey,playerDir);
       playerPanelBackdrop.classList.add("active");
       playerPanelBackdrop.setAttribute("aria-hidden", "false");
     }
 
     function closePlayerPanel() {
+      activePlayer=null;
       playerPanelBackdrop.classList.remove("active");
       playerPanelBackdrop.setAttribute("aria-hidden", "true");
     }
@@ -1208,16 +1217,36 @@
       if (e.key === "Escape") closePlayerPanel();
     });
 
-    sortSelectEl.addEventListener("change", () => {
-      currentSort = sortSelectEl.value;
-      renderYear();
-    });
+
 
     songCountEl.textContent = `Total songs: ${getTotalSongsCount()}`;
 
-    renderYearNav();
-    renderYear();
-    renderHallOfFame();
+    const colors={2019:'#5eead4',2020:'#7dd3fc',2021:'#fb7185',2022:'#86efac',2023:'#fbbf24',2024:'#fdba74',2025:'#c4b5fd'};
+    const latest=Math.max(...years), champion=countdownData[latest].find(e=>e.rank===1);
+    document.getElementById('home-years').innerHTML=[...years].reverse().map(y=>{const t=yearThemes[y];return `<button class="year-card" data-open-year="${y}" style="--year-accent:${colors[y]}"><span class="year-icon">${t.emoji}</span><strong>${y}</strong><span>${t.themeName}</span></button>`}).join('');
+    const playerArchiveGrid=document.getElementById('home-players');
+    Object.keys(allPlayerSongs).filter(name=>name.trim().toLowerCase()!=='lizzy').sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'})).forEach(name=>{const button=document.createElement('button');button.type='button';button.className='player-link';button.dataset.player=name;button.textContent=name;playerArchiveGrid.append(button);});
+    function openYear(y){if(!years.includes(y))return;const hash='#archive-'+y;if(location.hash===hash)showPage();else location.hash=hash;}
+    function showPage(){const route=location.hash.slice(1), match=/^archive-(\d{4})$/.exec(route);const selected=match&&years.includes(Number(match[1]));const page=selected?'year':['memories','champions','songlist'].includes(route)?route:'home';if(selected){if(currentYear!==Number(match[1])){currentSort="rank";yearDir=1;}currentYear=Number(match[1]);renderYearNav();renderYear();}for(const [key,id] of Object.entries({home:'home-page',year:'archive-page',memories:'memories',champions:'champions',songlist:'songlist'}))document.getElementById(id).hidden=key!==page;document.querySelectorAll('.sections a').forEach(a=>{if(a.hash==='#'+(page==='year'?'home':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);}
+    document.getElementById('home-years').onclick=e=>{const b=e.target.closest('[data-open-year]');if(b)openYear(Number(b.dataset.openYear));};
+    document.addEventListener('click',e=>{const b=e.target.closest('.player-link');if(b&&!songsBodyEl.contains(b))openPlayerPanel(b.dataset.player);});
+    const gallerySelect=document.createElement('select');gallerySelect.setAttribute('aria-label','Gallery year');gallerySelect.innerHTML=[...years].reverse().map(y=>`<option>${y}</option>`).join('');gallerySelect.onchange=()=>renderGallery(Number(gallerySelect.value));document.querySelector('.gallery-header').append(gallerySelect);
+    window.addEventListener('hashchange',()=>{if(location.hash==='#memories'){gallerySelect.value=currentYear;renderGallery(currentYear);}showPage();});
+
+    const songEntries=years.flatMap(year=>countdownData[year].filter(e=>e.song && e.song.trim()!=='-').map(e=>({...e,year})));
+    function renderSonglist(){updateHeaders('songlist-body',songKey,songDir);const q=document.getElementById('song-search').value.trim().toLowerCase(),key=songKey,dir=songDir;const items=songEntries.filter(e=>[e.song,e.artist,e.player,e.year].some(v=>String(v).toLowerCase().includes(q))).sort((a,b)=>dir*(typeof a[key]==='number'?a[key]-b[key]:String(a[key]).localeCompare(String(b[key]),undefined,{sensitivity:'base'}))||a.year-b.year||a.rank-b.rank);const body=document.getElementById('songlist-body');body.replaceChildren();for(const e of items){const tr=document.createElement('tr');for(const key of ['song','artist','player','year','rank']){const td=document.createElement('td');if(key==='player'){const b=document.createElement('button');b.className='player-link';b.dataset.player=e.player;b.textContent=e.player;td.append(b);}else if(key==='song'){const wrap=document.createElement('div');wrap.className='songlist-song';const title=document.createElement('span');title.textContent=e.song;wrap.append(title);const award=awardIcon(e).trim();if(award){const icon=document.createElement('span');icon.className='songlist-award';icon.textContent=award;icon.setAttribute('role','img');icon.setAttribute('aria-label',e.rank===1?'Winner':'Wooden Spoon');wrap.append(icon);}td.append(wrap);}else td.textContent=key==='rank'?'#'+e[key]:e[key];tr.append(td);}body.append(tr);}document.getElementById('songlist-count').textContent=`${items.length} of ${songEntries.length} song selections`;}
+    function updateHeaders(id,key,dir){
+      document.getElementById(id).closest('table').querySelectorAll('thead th').forEach(th=>{const b=th.querySelector('button');if(!b)return;const active=b.dataset.key===key;th.setAttribute('aria-sort',active?(dir===1?'ascending':'descending'):'none');b.querySelector('.sort-arrow').textContent=active?(dir===1?'▲':'▼'):'↕';});
+    }
+    function setupHeaders(id,keys,onSort){
+      const table=document.getElementById(id).closest('table');table.classList.add('sortable-table');
+      table.querySelectorAll('thead th').forEach((th,i)=>{const label=th.textContent.trim(),b=document.createElement('button');b.type='button';b.className='sort-heading';b.dataset.key=keys[i];b.textContent=label;b.setAttribute('aria-label','Sort by '+(label==='#'?'rank':label));const arrow=document.createElement('span');arrow.className='sort-arrow';arrow.setAttribute('aria-hidden','true');b.append(arrow);th.replaceChildren(b);b.addEventListener('click',()=>onSort(keys[i]));});
+    }
+    setupHeaders('songs-body',['rank','player','song','pts3','pts2','pts1','pts0','total'],key=>{yearDir=currentSort===key?-yearDir:1;currentSort=key;renderYear();});
+    setupHeaders('songlist-body',['song','artist','player','year','rank'],key=>{songDir=songKey===key?-songDir:1;songKey=key;renderSonglist();});
+    setupHeaders('player-table-body',['year','rank','song','artist'],key=>{playerDir=playerKey===key?-playerDir:1;playerKey=key;if(activePlayer)openPlayerPanel(activePlayer);});
+    document.getElementById('song-search').addEventListener('input',renderSonglist);renderSonglist();
+    renderYearNav();renderYear();renderHallOfFame();showPage();
   </script>
 </body>
 </html>
