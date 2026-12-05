@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NYE Song Countdown Archive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #6b7280;
+      --border-subtle: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
+      color: var(--text-main);
+    }
+    .app {
+      max-width: 1100px;
+      margin: 1.75rem auto;
+      padding: 1.75rem 1.5rem 2.25rem;
+      border-radius: 1.5rem;
+      background: #f9fafb;
+      box-shadow: 0 24px 60px rgba(15,23,42,0.6);
+      transition: background 0.3s ease;
+    }
+    @media (max-width: 768px) {
+      .app {
+        margin: 0.75rem;
+        padding: 1.25rem 0.9rem 1.75rem;
+        border-radius: 1.25rem;
+      }
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1.25rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header p {
+      margin: 0.25rem 0 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 480px) {
+      header p { font-size: 0.83rem; }
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+    .badge-pill {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: #eef2ff;
+      font-size: 0.8rem;
+      color: #4338ca;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .badge-pill span.emoji { font-size: 1.1rem; }
+
+    /* Year nav */
+    .year-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0 1.4rem;
+    }
+    .year-nav button {
+      border-radius: 999px;
+      border: 1px solid #cbd5f5;
+      background: #e5e7eb;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      color: #111827;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.1s, border-color 0.2s;
+    }
+    .year-nav button span.emoji {
+      font-size: 1.1rem;
+    }
+    .year-nav button:hover {
+      background: #d1d5db;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.18);
+      transform: translateY(-1px);
+    }
+    .year-nav button.active {
+      color: #111827;
+      background: #fee2e2;
+      border-color: #f97316;
+      box-shadow: 0 14px 32px rgba(248,113,22,0.45);
+    }
+    @media (max-width: 480px) {
+      .year-nav button {
+        padding: 0.3rem 0.7rem;
+        font-size: 0.83rem;
+      }
+    }
+
+    /* Year hero */
+    .year-hero {
+      display: grid;
+      grid-template-columns: minmax(0,1.7fr) minmax(0,1.1fr);
+      gap: 1.25rem;
+      padding: 1.1rem 1.1rem 1.2rem;
+      border-radius: 1.1rem;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+    @media (max-width: 768px) {
+      .year-hero {
+        grid-template-columns: minmax(0,1fr);
+        padding: 0.9rem;
+        gap: 0.9rem;
+      }
+    }
+    .year-heading-title {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .year-heading-title span.emoji { font-size: 1.55rem; }
+    .year-tagline {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 480px) {
+      .year-heading-title { font-size: 1.2rem; }
+      .year-tagline { font-size: 0.82rem; }
+    }
+    .theme-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #f3f4f6;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .theme-label strong {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .winner-card {
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.88rem;
+    }
+    .winner-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9a3412;
+    }
+    .winner-song {
+      font-weight: 650;
+      font-size: 1.05rem;
+    }
+    .winner-artist {
+      color: var(--text-muted);
+    }
+    .winner-meta {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+    @media (max-width: 480px) {
+      .winner-card { font-size: 0.8rem; padding: 0.7rem 0.8rem; }
+      .winner-song { font-size: 0.95rem; }
+    }
+
+    /* Sort row */
+    .panel-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sort-block {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .sort-block select {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f9fafb;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .pill {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #e5e7eb;
+      border: 1px solid #d4d4d4;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 480px) {
+      .panel-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+      .sort-block { font-size: 0.8rem; }
+      .sort-block select { font-size: 0.8rem; }
+      .pill { font-size: 0.75rem; }
+    }
+
+    /* Table wrapper for mobile scroll */
+    .table-wrapper {
+      margin-top: 0.9rem;
+      border-radius: 0.9rem;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 680px;
+    }
+    @media (max-width: 480px) {
+      table { font-size: 0.8rem; }
+    }
+    thead th {
+      text-align: left;
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid #e5e7eb;
+      color: #4b5563;
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: #f9fafb;
+    }
+    /* Center the points headers */
+    .points-header {
+      text-align: center;
+    }
+    tbody td {
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+    }
+    tbody tr:nth-child(even) td { background: #f9fafb; }
+    tbody tr:hover td { background: #f3f4f6; }
+    td.rank {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #111827;
+    }
+    td.total {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: #111827;
+      font-weight: 600;
+    }
+    td.player {
+      font-weight: 500;
+    }
+    td.song-title span.title { font-weight: 500; }
+    td.song-title span.artist {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-left: 0.25rem;
+    }
+    /* Center point columns (3/2/1/0 pts) */
+    td.small-num {
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.8rem;
+    }
+
+    /* Player link */
+    .player-link {
+      border: none;
+      padding: 0;
+      margin: 0;
+      background: none;
+      color: #2563eb;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+    }
+    .player-link:hover {
+      color: #1d4ed8;
+      text-decoration-style: solid;
+    }
+
+    /* Gallery section */
+    .gallery-section {
+      margin-top: 1.8rem;
+      padding-top: 1.1rem;
+      border-top: 1px dashed #e5e7eb;
+    }
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .gallery-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .gallery-header p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+    .gallery-item {
+      display: block;
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: #111827;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.35);
+    }
+    .gallery-thumb {
+      width: 100%;
+      height: 0;
+      padding-bottom: 70%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .gallery-label {
+      position: absolute;
+      left: 0.4rem;
+      right: 0.4rem;
+      bottom: 0.35rem;
+      border-radius: 999px;
+      padding: 0.15rem 0.45rem;
+      background: rgba(15,23,42,0.76);
+      color: #f9fafb;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      backdrop-filter: blur(6px);
+    }
+    .gallery-label span.icon {
+      font-size: 0.9rem;
+    }
+    .gallery-empty {
+      margin: 0.4rem 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Hall of fame */
+    .hall-of-fame {
+      margin-top: 2rem;
+      padding-top: 1.3rem;
+      border-top: 1px dashed #e5e7eb;
+    }
+    .hall-of-fame h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+    .hof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 0.75rem;
+      margin-top: 0.7rem;
+    }
+    .hof-card {
+      border-radius: 0.9rem;
+      padding: 0.6rem 0.75rem;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      font-size: 0.8rem;
+    }
+    .hof-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.1rem;
+    }
+    .hof-year {
+      font-weight: 600;
+    }
+    .hof-theme {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: right;
+    }
+    .hof-song {
+      font-weight: 500;
+    }
+    .hof-meta {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* Player panel (history "page") */
+    .player-panel-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      display: none;
+      align-items: stretch;
+      justify-content: flex-end;
+      z-index: 40;
+    }
+    .player-panel-backdrop.active {
+      display: flex;
+    }
+    .player-panel {
+      width: min(420px, 100%);
+      background: #f9fafb;
+      border-left: 1px solid #e5e7eb;
+      box-shadow: -16px 0 40px rgba(15,23,42,0.4);
+      display: flex;
+      flex-direction: column;
+      max-height: 100vh;
+    }
+
+    /* Mobile bottom-sheet style */
+    @media (max-width: 768px) {
+      .player-panel-backdrop {
+        justify-content: center;
+        align-items: flex-end;
+      }
+      .player-panel {
+        width: 100%;
+        max-height: 90vh;
+        border-left: none;
+        border-radius: 1.25rem 1.25rem 0 0;
+        box-shadow: 0 -16px 40px rgba(15,23,42,0.5);
+      }
+    }
+
+    .player-panel-header {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: #ffffff;
+    }
+    .player-panel-header h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .player-panel-header small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .player-panel-close {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .player-panel-body {
+      padding: 0.75rem 1rem 1rem;
+      overflow-y: auto;
+      font-size: 0.82rem;
+    }
+    .player-summary {
+      margin: 0 0 0.6rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .player-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      background: #ffffff;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      min-width: 100%;
+    }
+    .player-table th,
+    .player-table td {
+      padding: 0.4rem 0.5rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .player-table thead th {
+      background: #f9fafb;
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+    }
+    .player-table tbody tr:nth-child(even) td {
+      background: #f9fafb;
+    }
+    .player-table tbody tr:hover td {
+      background: #f3f4f6;
+    }
+    .player-table .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+  
+:root{--text-main:#f4f3ff;--text-muted:#b5b5ca}html{scroll-behavior:smooth}body{background:#090a15;color:var(--text-main)}.app{background:transparent;box-shadow:none;max-width:1150px}header{padding:2rem 0}header h1{font-size:clamp(2.4rem,7vw,5rem);line-height:.98;letter-spacing:-.055em;max-width:800px}header p{font-size:1rem;max-width:600px}.badge-pill,.pill{background:#202136;color:#d9d5f4;border:0}.sections{display:flex;gap:1.2rem;border-bottom:1px solid #33334a;padding:1rem 0;position:sticky;top:0;background:#090a15;z-index:10}.sections a{color:#eee;text-decoration:none;font-weight:650}.year-nav button{background:#202136;color:#fff;border:1px solid #41415b;min-height:44px}.year-nav button.active{background:#d8c4ff;color:#181025;border-color:#d8c4ff;box-shadow:none}.year-nav button:hover{background:#56506b;color:white}.year-hero{background:linear-gradient(125deg,#29204e,#141629);border:1px solid #51466e;padding:1.6rem}.year-heading-title{font-size:clamp(1.5rem,4vw,2.5rem)}.theme-label{background:#35304d;color:#ddd}.theme-label strong{color:white}.winner-card{background:#2b2432;border:1px solid #8a7245;padding:1.2rem}.winner-tag{color:#f8cf75}.winner-song{font-size:1.5rem;color:#fff}.table-wrapper,.hof-card,.player-panel,.player-panel-header,.player-table{background:#171827;border-color:#36364c}thead th,.player-table thead th{background:#222337;color:#c5c4da;border-color:#36364c}tbody td,.player-table td{border-color:#303047}tbody tr:nth-child(even) td,.player-table tbody tr:nth-child(even) td{background:#1c1d30}tbody tr:hover td,.player-table tbody tr:hover td{background:#282943}td.rank,td.total,td.small-num{color:#eee}.player-link{color:#c6b5ff}.player-link:hover{color:white}.sort-block select,.player-panel-close{background:#222337;color:white;border-color:#484862;min-height:40px}.gallery-section,.hall-of-fame{border-color:#36364c}.hof-card{padding:1rem}.hof-year{color:#f8cf75}.hof-song{font-size:1.1rem}.hof-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.gallery-header h2,.hall-of-fame h2{font-size:1.6rem}.player-panel{border-color:#36364c}.player-panel-body{overflow:auto}.year-nav,.year-hero,.gallery-section,.hall-of-fame{scroll-margin-top:80px}.gallery-empty{padding:1rem;border:1px dashed #484862;border-radius:12px}.player-link{min-height:32px}
+@media(max-width:650px){.app{margin:0;padding:1rem}.sections{gap:1rem;font-size:.9rem}header{padding:1.5rem 0}.year-nav{flex-wrap:nowrap;overflow:auto;padding-bottom:8px}.year-nav button{flex-shrink:0}.year-hero{padding:1rem}.table-scroll{overflow:visible}.table-scroll table{min-width:0;display:block}.table-scroll thead{display:none}.table-scroll tbody{display:block}.table-scroll tr{display:grid;grid-template-columns:36px minmax(0,1fr) 48px;gap:0 8px;padding:12px 10px;border-bottom:1px solid #36364c;cursor:pointer}.table-scroll td{padding:0;border:0;background:transparent!important}.table-scroll .rank{grid-column:1;grid-row:1 / 3;align-self:center;font-size:1.2rem}.table-scroll .song-title{grid-column:2;grid-row:1;font-size:1rem}.song-title .artist{display:block;margin:3px 0!important}.table-scroll .player{grid-column:2;grid-row:2}.table-scroll .total{grid-column:3;grid-row:1 / 3;align-self:center;font-size:1.1rem}.table-scroll .total:after{content:'pts';display:block;font-size:.65rem;color:#aaa}.table-scroll .small-num{display:none}.table-scroll .expanded{grid-template-columns:repeat(4,minmax(0,1fr))}.table-scroll .expanded .rank{grid-column:1}.table-scroll .expanded .song-title,.table-scroll .expanded .player{grid-column:2 / 4}.table-scroll .expanded .total{grid-column:4}.table-scroll .expanded .small-num{display:block;grid-row:3;padding-top:10px}.table-scroll .small-num:before{display:block;color:#b5b5ca;font-size:.7rem}.table-scroll td:nth-child(4):before{content:'3-point votes'}.table-scroll td:nth-child(5):before{content:'2-point votes'}.table-scroll td:nth-child(6):before{content:'1-point votes'}.table-scroll td:nth-child(7):before{content:'0-point votes'}.player-table{font-size:.72rem}.player-table th,.player-table td{padding:.3rem}.hof-grid{grid-template-columns:1fr 1fr;gap:.5rem}.hof-card{padding:.7rem}}
+</style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>NYE Song Countdown Archive</h1>
+      <p>
+        A history of the family New Year’s Eve song battles – scroll back through the years,
+        see who took the crown, and relive the chaos.
+      </p>
+      <div class="badges">
+        <div class="badge-pill">
+          <span class="emoji">🎆</span>
+          <span>Tradition started: <strong>2019</strong></span>
+        </div>
+        <div class="badge-pill">
+          <span class="emoji">🎧</span>
+          <span id="song-count">Total songs: loading…</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="sections"><a href="#archive">Countdowns</a><a href="#memories">Memories</a><a href="#champions">Champions</a></nav><nav class="year-nav" id="year-nav"></nav>
+
+    <section class="year-hero" id="archive">
+      <div>
+        <div class="year-heading-title">
+          <span id="year-emoji" class="emoji">🏝️</span>
+          <span id="year-title">2019 Countdown</span>
+        </div>
+        <div id="year-tagline" class="year-tagline">
+          Stranded on the NYE island – only one song gets rescued last.
+        </div>
+        <div class="theme-label">
+          <span>Theme:</span>
+          <strong id="theme-name">Beach / Survivor</strong>
+        </div>
+      </div>
+      <aside class="winner-card" id="winner-card">
+        <div class="winner-tag">🏆 Year winner</div>
+        <div class="winner-song" id="winner-song">Example Song</div>
+        <div class="winner-artist" id="winner-artist">by Example Artist</div>
+        <div class="winner-meta" id="winner-meta">Chosen by Someone · 123 points</div>
+      </aside>
+    </section>
+
+    <section class="panel-row">
+      <div class="sort-block">
+        <span>Sort by:</span>
+        <select id="sort-select">
+          <option value="rank">Rank (countdown order)</option>
+          <option value="totalDesc">Total points (highest–lowest)</option>
+          <option value="playerAsc">Player (A–Z)</option>
+          <option value="songAsc">Song title (A–Z)</option>
+        </select>
+      </div>
+      <div class="pill" id="year-summary">Year summary</div>
+    </section>
+
+    <section>
+      <div class="table-wrapper">
+        <div class="table-scroll" aria-label="Countdown songs table" role="region">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Song</th>
+                <th class="points-header">3 pts</th>
+                <th class="points-header">2 pts</th>
+                <th class="points-header">1 pt</th>
+                <th class="points-header">0 pts</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="songs-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <p style="margin-top:0.35rem; font-size:0.75rem; color:#6b7280;">
+        Tap a player’s name for their history. On mobile, tap a song row to reveal its voting breakdown.
+      </p>
+    </section>
+
+    <!-- Gallery per year -->
+    <section class="gallery-section" id="memories">
+      <div class="gallery-header">
+        <h2 id="gallery-title">Gallery – 2019</h2>
+        <p id="gallery-subtitle">Photos & videos from this year’s countdown.</p>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <p id="gallery-empty" class="gallery-empty" style="display:none;"></p>
+    </section>
+
+    <section class="hall-of-fame" id="champions">
+      <h2>Hall of Fame – Midnight Champions</h2>
+      <p style="margin:0; font-size:0.83rem; color:#6b7280;">
+        Every song that has earned the precious pre-midnight slot.
+      </p>
+      <div class="hof-grid" id="hof-grid"></div>
+    </section>
+  </div>
+
+  <!-- Player History Panel -->
+  <div class="player-panel-backdrop" id="player-panel-backdrop" aria-hidden="true">
+    <aside class="player-panel" role="dialog" aria-modal="true" aria-labelledby="player-panel-title">
+      <div class="player-panel-header">
+        <div>
+          <h2 id="player-panel-title">Player history</h2>
+          <small id="player-panel-subtitle"></small>
+        </div>
+        <button type="button" class="player-panel-close" id="player-panel-close" aria-label="Close player history">Close ✕</button>
+      </div>
+      <div class="player-panel-body">
+        <p class="player-summary" id="player-summary"></p>
+        <table class="player-table" id="player-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Rank</th>
+              <th>Song</th>
+              <th>Artist</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="player-table-body"></tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const countdownData = {
+2025: [{"rank": 1, "player": "Josh", "song": "Blame it on the Boogie", "artist": "The Jacksons", "pts3": 18, "pts2": 12, "pts1": 10, "pts0": 1, "total": 88}, {"rank": 2, "player": "Shantai", "song": "Unwritten", "artist": "Natasha Bedingfield", "pts3": 18, "pts2": 12, "pts1": 9, "pts0": 2, "total": 87}, {"rank": 3, "player": "Jenny", "song": "APT", "artist": "Bruno Mars & Rose", "pts3": 14, "pts2": 18, "pts1": 8, "pts0": 1, "total": 86}, {"rank": 4, "player": "Jessica", "song": "Don't Stop Believing", "artist": "Journey", "pts3": 16, "pts2": 15, "pts1": 8, "pts0": 2, "total": 86}, {"rank": 5, "player": "Teresa", "song": "It's My Life", "artist": "Bon Jovi", "pts3": 21, "pts2": 7, "pts1": 8, "pts0": 5, "total": 85}, {"rank": 6, "player": "Domenic", "song": "Untouched", "artist": "The Veronicas", "pts3": 18, "pts2": 12, "pts1": 7, "pts0": 4, "total": 85}, {"rank": 7, "player": "Amanda", "song": "Take Me Home, Country Roads", "artist": "John Denver", "pts3": 15, "pts2": 15, "pts1": 7, "pts0": 4, "total": 82}, {"rank": 8, "player": "Joe", "song": "Boogie Wonderland", "artist": "Earth, Wind and Fire", "pts3": 15, "pts2": 12, "pts1": 12, "pts0": 2, "total": 81}, {"rank": 9, "player": "Eva", "song": "I Love Rock N Roll", "artist": "Joan Jett & The Blackhearts", "pts3": 12, "pts2": 18, "pts1": 8, "pts0": 3, "total": 80}, {"rank": 10, "player": "Anthony", "song": "We Are the World", "artist": "USA For Africa", "pts3": 17, "pts2": 10, "pts1": 8, "pts0": 6, "total": 79}, {"rank": 11, "player": "Joey", "song": "Ice Ice Baby", "artist": "Vanilla Ice", "pts3": 14, "pts2": 13, "pts1": 9, "pts0": 5, "total": 77}, {"rank": 12, "player": "Alycia", "song": "Defying Gravity", "artist": "Ariana Grande & Cynthia Erivo (Wicked)", "pts3": 13, "pts2": 14, "pts1": 9, "pts0": 5, "total": 76}, {"rank": 13, "player": "Emily", "song": "Yellow", "artist": "Coldplay", "pts3": 14, "pts2": 12, "pts1": 10, "pts0": 5, "total": 76}, {"rank": 14, "player": "Beau", "song": "What About Me", "artist": "Shannon Noll", "pts3": 17, "pts2": 6, "pts1": 12, "pts0": 6, "total": 75}, {"rank": 15, "player": "Cathy", "song": "Crocodile Rock", "artist": "Elton John", "pts3": 13, "pts2": 9, "pts1": 12, "pts0": 7, "total": 69}, {"rank": 16, "player": "Melissa", "song": "Be My Lover", "artist": "La Bouche", "pts3": 9, "pts2": 13, "pts1": 14, "pts0": 5, "total": 67}, {"rank": 17, "player": "Elliot", "song": "From this Moment", "artist": "Shania Twain", "pts3": 9, "pts2": 11, "pts1": 17, "pts0": 4, "total": 66}, {"rank": 18, "player": "Fusco", "song": "Man I Need", "artist": "Olivia Dean", "pts3": 13, "pts2": 8, "pts1": 11, "pts0": 9, "total": 66}, {"rank": 19, "player": "Bailey", "song": "I Aint Worried", "artist": "OneRepublic", "pts3": 8, "pts2": 14, "pts1": 10, "pts0": 9, "total": 62}, {"rank": 20, "player": "Lisa", "song": "Love Today", "artist": "Mika", "pts3": 7, "pts2": 15, "pts1": 11, "pts0": 8, "total": 62}, {"rank": 21, "player": "Sebastian", "song": "I Want Candy", "artist": "Aaron Carter", "pts3": 6, "pts2": 9, "pts1": 20, "pts0": 6, "total": 56}, {"rank": 22, "player": "Alessandra", "song": "Liar", "artist": "Jelly Roll", "pts3": 11, "pts2": 4, "pts1": 13, "pts0": 13, "total": 54}, {"rank": 23, "player": "Cos", "song": "Drive", "artist": "The Cars", "pts3": 10, "pts2": 7, "pts1": 9, "pts0": 15, "total": 53}, {"rank": 24, "player": "Tony", "song": "Addicted to Love", "artist": "Robert Palmer", "pts3": 3, "pts2": 12, "pts1": 14, "pts0": 12, "total": 47}, {"rank": 25, "player": "Kayla", "song": "Lady Bump", "artist": "Kath N Kim", "pts3": 6, "pts2": 7, "pts1": 15, "pts0": 13, "total": 47}, {"rank": 26, "player": "Simon", "song": "If I Could", "artist": "1927", "pts3": 7, "pts2": 6, "pts1": 13, "pts0": 15, "total": 46}, {"rank": 27, "player": "Ludy", "song": "Panama", "artist": "Van Halen", "pts3": 6, "pts2": 7, "pts1": 12, "pts0": 16, "total": 44}, {"rank": 28, "player": "Johnny", "song": "Amen", "artist": "For King + Country", "pts3": 6, "pts2": 6, "pts1": 13, "pts0": 16, "total": 43}, {"rank": 29, "player": "Jude", "song": "Espresso Macchiato", "artist": "Tommy Cash", "pts3": 7, "pts2": 6, "pts1": 9, "pts0": 19, "total": 42}, {"rank": 30, "player": "Michael", "song": "Tick Tick Boom", "artist": "The Hives", "pts3": 3, "pts2": 11, "pts1": 10, "pts0": 17, "total": 41}, {"rank": 31, "player": "Harper", "song": "Good Day", "artist": "Forest Frank", "pts3": 3, "pts2": 7, "pts1": 15, "pts0": 16, "total": 38}, {"rank": 32, "player": "Marlie", "song": "Evermore", "artist": "Dan Stevens (Beauty & the Beast)", "pts3": 4, "pts2": 6, "pts1": 12, "pts0": 19, "total": 36}, {"rank": 33, "player": "Isaac", "song": "Euro Neuro", "artist": "Rambo Amadeus", "pts3": 2, "pts2": 5, "pts1": 13, "pts0": 21, "total": 29}, {"rank": 34, "player": "Jaxx", "song": "He Always Wins", "artist": "Anthony Brown & Group therAPy", "pts3": 3, "pts2": 3, "pts1": 14, "pts0": 21, "total": 29}, {"rank": 35, "player": "Mia", "song": "Who Did Swallow Jonah?", "artist": "Listener Kids", "pts3": 4, "pts2": 3, "pts1": 10, "pts0": 24, "total": 28}, {"rank": 36, "player": "Cassandra", "song": "Turnstile Love Connection", "artist": "Turnstile", "pts3": 3, "pts2": 3, "pts1": 12, "pts0": 23, "total": 27}, {"rank": 37, "player": "Evie", "song": "Gabby's Dollhouse World", "artist": "Gabby's Dollhouse", "pts3": 2, "pts2": 2, "pts1": 12, "pts0": 25, "total": 22}],
+      2019: [
+        { rank: 1,  player: "Cos",        song: "Africa",                                     artist: "Toto",                  pts3: 18, pts2: 3,  pts1: 0, pts0: 0,  total: 60 },
+        { rank: 2,  player: "Joe",        song: "Eye of the Tiger",                           artist: "Survivor",              pts3: 15, pts2: 4,  pts1: 2, pts0: 0,  total: 55 },
+        { rank: 3,  player: "Lisa",       song: "Walking On Sunshine",                        artist: "Katrina and the Waves", pts3: 13, pts2: 8,  pts1: 0, pts0: 0,  total: 55 },
+        { rank: 4,  player: "Mum",        song: "Wake Me Up Before You GoGo",                 artist: "Wham",                  pts3: 14, pts2: 5,  pts1: 0, pts0: 2,  total: 52 },
+        { rank: 5,  player: "Domenic",    song: "I Gotta Feeling",                            artist: "The Black Eyed Peas",   pts3: 11, pts2: 7,  pts1: 1, pts0: 2,  total: 48 },
+        { rank: 6,  player: "Eva",        song: "I Will Survive",                             artist: "Gloria Gaynor",         pts3: 10, pts2: 7,  pts1: 1, pts0: 3,  total: 45 },
+        { rank: 7,  player: "Jessica",    song: "Yeah!",                                      artist: "Usher",                 pts3: 12, pts2: 3,  pts1: 2, pts0: 4,  total: 44 },
+        { rank: 8,  player: "Alycia",     song: "Man! I Feel Like a Woman",                   artist: "Shania Twain",          pts3: 10, pts2: 6,  pts1: 2, pts0: 3,  total: 44 },
+        { rank: 9,  player: "Melissa",    song: "5, 6, 7, 8",                                 artist: "Steps",                 pts3: 9,  pts2: 5,  pts1: 5, pts0: 2,  total: 42 },
+        { rank: 10, player: "Simon",      song: "Cotton Eyed Joe",                            artist: "Rednex",                pts3: 9,  pts2: 6,  pts1: 2, pts0: 4,  total: 41 },
+        { rank: 11, player: "Cathy",      song: "Proud Mary",                                 artist: "Tina Turner",           pts3: 9,  pts2: 5,  pts1: 4, pts0: 3,  total: 41 },
+        { rank: 12, player: "Lizzy",      song: "9 to 5",                                     artist: "Dolly Parton",          pts3: 10, pts2: 4,  pts1: 2, pts0: 5,  total: 40 },
+        { rank: 13, player: "Anthony",    song: "Kokomo",                                     artist: "The Beach Boys",        pts3: 5,  pts2: 11, pts1: 2, pts0: 3,  total: 39 },
+        { rank: 14, player: "Jaxx",       song: "Zombie",                                     artist: "The Cranberries",       pts3: 10, pts2: 2,  pts1: 4, pts0: 5,  total: 38 },
+        { rank: 15, player: "Tony",       song: "Young Blood",                                artist: "5 Seconds of Summer",   pts3: 8,  pts2: 4,  pts1: 3, pts0: 6,  total: 35 },
+        { rank: 16, player: "Jenny",      song: "Despacito",                                  artist: "Luis Fonsi",            pts3: 8,  pts2: 4,  pts1: 2, pts0: 7,  total: 34 },
+        { rank: 17, player: "Isaac",      song: "God's Plan",                                 artist: "Drake",                 pts3: 7,  pts2: 4,  pts1: 2, pts0: 8,  total: 31 },
+        { rank: 18, player: "Michael",    song: "Dance Monkey",                               artist: "Tones & I",             pts3: 5,  pts2: 6,  pts1: 2, pts0: 8,  total: 29 },
+        { rank: 19, player: "Alessandra", song: "Let It Go",                                  artist: "Frozen",                pts3: 5,  pts2: 5,  pts1: 4, pts0: 7,  total: 29 },
+        { rank: 20, player: "Josh",       song: "Sussudio",                                   artist: "Phil Collins",          pts3: 5,  pts2: 5,  pts1: 3, pts0: 8,  total: 28 },
+        { rank: 21, player: "Johnny",     song: "Joy",                                        artist: "For King and Country",  pts3: 5,  pts2: 5,  pts1: 2, pts0: 9,  total: 27 },
+        { rank: 22, player: "Amanda",     song: "Chain Reaction",                             artist: "Steps",                 pts3: 5,  pts2: 4,  pts1: 3, pts0: 9,  total: 26 },
+        { rank: 23, player: "Beau",       song: "Old Town Road",                              artist: "Lil Nas",               pts3: 4,  pts2: 4,  pts1: 6, pts0: 7,  total: 26 },
+        { rank: 24, player: "Fusco",      song: "Piece of Your Heart",                        artist: "Meduza",                pts3: 2,  pts2: 6,  pts1: 2, pts0: 11, total: 20 },
+        { rank: 25, player: "Kayla",      song: "Let Me Drink",                               artist: "Guy Sebastian",         pts3: 1,  pts2: 4,  pts1: 6, pts0: 10, total: 17 },
+        { rank: 26, player: "Emily",      song: "Into the Unknown",                           artist: "Frozen 2",              pts3: 2,  pts2: 3,  pts1: 4, pts0: 12, total: 16 },
+        { rank: 27, player: "Cassandra",  song: "It's Not Living (If It's Not With You)",     artist: "1975",                  pts3: 0,  pts2: 5,  pts1: 4, pts0: 12, total: 14 },
+        { rank: 28, player: "Ludy",       song: "Konis Hupen",                                artist: "Hoch Tirol",            pts3: 0,  pts2: 2,  pts1: 8, pts0: 11, total: 12 },
+        { rank: 29, player: "Bailey",     song: "Rattlin' Bog",                               artist: "The Wiggles",           pts3: 0,  pts2: 1,  pts1: 9, pts0: 11, total: 11 },
+        { rank: 30, player: "Harper",     song: "Emma's Yellow Bow",                          artist: "The Wiggles",           pts3: 0,  pts2: 1,  pts1: 8, pts0: 12, total: 10 }
+      ],
+      2020: [
+        { rank: 1,  player: "Teresa",     song: "Livin' On A Prayer",                          artist: "Bon Jovi",                  pts3: 42, pts2: 17, pts1: 11, pts0: 5,  total: 171 },
+        { rank: 2,  player: "Domenic",    song: "Dancing Queen",                               artist: "ABBA",                      pts3: 44, pts2: 15, pts1: 7,  pts0: 9,  total: 169 },
+        { rank: 3,  player: "Simon",      song: "Summer of '69",                               artist: "Bryan Adams",               pts3: 40, pts2: 17, pts1: 13, pts0: 5,  total: 167 },
+        { rank: 4,  player: "Amanda",     song: "Footloose",                                   artist: "Kenny Loggins",             pts3: 38, pts2: 20, pts1: 13, pts0: 4,  total: 167 },
+        { rank: 5,  player: "Joe",        song: "We Will Rock You",                            artist: "Queen",                     pts3: 38, pts2: 17, pts1: 16, pts0: 4,  total: 164 },
+        { rank: 6,  player: "Anthony",    song: "The Way You Make Me Feel",                    artist: "Michael Jackson",           pts3: 27, pts2: 28, pts1: 15, pts0: 5,  total: 152 },
+        { rank: 7,  player: "Eva",        song: "Take On Me - A-ha",                           artist: "A-ha",                      pts3: 31, pts2: 22, pts1: 13, pts0: 9,  total: 150 },
+        { rank: 8,  player: "Bailey",     song: "Life Is a Highway",                           artist: "Tom Cochrane",              pts3: 23, pts2: 26, pts1: 20, pts0: 6,  total: 141 },
+        { rank: 9,  player: "Johnny",     song: "Funky Town",                                  artist: "Psuedo Echo",               pts3: 17, pts2: 31, pts1: 19, pts0: 8,  total: 132 },
+        { rank: 10, player: "Alycia",     song: "Holding Out for a Hero",                      artist: "Shrek 2",                   pts3: 21, pts2: 19, pts1: 29, pts0: 6,  total: 130 },
+        { rank: 11, player: "Melissa",    song: "Time Warp",                                   artist: "Rocky Horror Picture Show", pts3: 25, pts2: 18, pts1: 17, pts0: 15, total: 128 },
+        { rank: 12, player: "Jenny",      song: "Viva Las Vegas",                              artist: "Elvis Presley",             pts3: 17, pts2: 18, pts1: 27, pts0: 13, total: 114 },
+        { rank: 13, player: "Sebastian",  song: "Happy",                                       artist: "Pharrell Williams",         pts3: 16, pts2: 19, pts1: 26, pts0: 14, total: 112 },
+        { rank: 14, player: "Josh",       song: "Shrek Karoke Dance Party",                    artist: "Shrek",                     pts3: 17, pts2: 17, pts1: 24, pts0: 17, total: 109 },
+        { rank: 15, player: "Kayla",      song: "It's Tricky",                                 artist: "Run DMC",                   pts3: 16, pts2: 16, pts1: 28, pts0: 15, total: 108 },
+        { rank: 16, player: "Isaac",      song: "Somebody That I Used to Know",                artist: "Gotye",                     pts3: 12, pts2: 26, pts1: 18, pts0: 19, total: 106 },
+        { rank: 17, player: "Jessica",    song: "Men In Black",                                artist: "Will Smith",                pts3: 11, pts2: 15, pts1: 33, pts0: 16, total: 96 },
+        { rank: 18, player: "Harper",     song: "Try Everything",                              artist: "Shakira",                   pts3: 12, pts2: 18, pts1: 22, pts0: 23, total: 94 },
+        { rank: 19, player: "Cos",        song: "Rasputin",                                    artist: "Boney M",                   pts3: 12, pts2: 20, pts1: 16, pts0: 27, total: 92 },
+        { rank: 20, player: "Cathy",      song: "Shout",                                       artist: "The Isley Brothers",        pts3: 13, pts2: 14, pts1: 24, pts0: 24, total: 91 },
+        { rank: 21, player: "Beau",       song: "Blue (Da Ba Dee)",                            artist: "Eiffel 65",                 pts3: 11, pts2: 20, pts1: 18, pts0: 26, total: 91 },
+        { rank: 22, player: "Alessandra", song: "Move Your Feet D.A.N.C.E. It's A Sunshine Day", artist: "Trolls 2",               pts3: 11, pts2: 15, pts1: 27, pts0: 22, total: 90 },
+        { rank: 23, player: "Tony",       song: "Lonely Boy",                                  artist: "The Black Keys",            pts3: 8,  pts2: 17, pts1: 21, pts0: 29, total: 79 },
+        { rank: 24, player: "Fusco",      song: "Cheap Wine",                                  artist: "Cold Chisel",               pts3: 10, pts2: 14, pts1: 20, pts0: 31, total: 78 },
+        { rank: 25, player: "Emily",      song: "I'm Standing With You Tonight",               artist: "Guy Sebastian",             pts3: 7,  pts2: 12, pts1: 25, pts0: 31, total: 70 },
+        { rank: 26, player: "Cassandra",  song: "Paradise",                                    artist: "Meduza",                    pts3: 5,  pts2: 14, pts1: 27, pts0: 29, total: 70 },
+        { rank: 27, player: "Ludy",       song: "Some Girls",                                  artist: "Racey",                     pts3: 7,  pts2: 11, pts1: 26, pts0: 31, total: 69 },
+        { rank: 28, player: "Lisa",       song: "Castles",                                     artist: "Freya Ridings",             pts3: 6,  pts2: 15, pts1: 19, pts0: 35, total: 67 },
+        { rank: 29, player: "Jaxx",       song: "Selah",                                       artist: "Kanye West",                pts3: 5,  pts2: 9,  pts1: 24, pts0: 37, total: 57 },
+        { rank: 30, player: "Michael",    song: "Telescope (Unpeeled)",                        artist: "Cage the Elephant",         pts3: 2,  pts2: 8,  pts1: 21, pts0: 44, total: 43 }
+      ],
+      2021: [
+        { rank: 1,  player: "Eva",        song: "I Wanna Dance with Somebody",                    artist: "Whitney Houston",                     pts3: 40, pts2: 13, pts1: 8,  pts0: 4,  total: 154 },
+        { rank: 2,  player: "Isaac",      song: "Final Countdown",                                artist: "Europe",                               pts3: 28, pts2: 16, pts1: 13, pts0: 8,  total: 129 },
+        { rank: 3,  player: "Fusco",      song: "Never Gonna Give You Up",                         artist: "Rick Astley",                          pts3: 26, pts2: 15, pts1: 14, pts0: 10, total: 122 },
+        { rank: 4,  player: "Amanda",     song: "Grease Lightning",                                artist: "Grease",                               pts3: 27, pts2: 14, pts1: 13, pts0: 11, total: 122 },
+        { rank: 5,  player: "Alycia",     song: "Come on Eileen",                                  artist: "Dexy's Midnight Runners",              pts3: 23, pts2: 23, pts1: 5,  pts0: 14, total: 120 },
+        { rank: 6,  player: "Tony",       song: "I'm So Excited",                                  artist: "Pointer Sisters",                      pts3: 20, pts2: 21, pts1: 17, pts0: 7,  total: 119 },
+        { rank: 7,  player: "Joe",        song: "Uptown Funk",                                     artist: "Mark Ronson ft Bruno Mars",            pts3: 20, pts2: 21, pts1: 14, pts0: 10, total: 116 },
+        { rank: 8,  player: "Kayla",      song: "Oh Happy Day",                                    artist: "Sister Act 2",                          pts3: 23, pts2: 14, pts1: 18, pts0: 10, total: 115 },
+        { rank: 9,  player: "Melissa",    song: "Sweet Dreams",                                    artist: "The Eurythmics",                        pts3: 19, pts2: 19, pts1: 19, pts0: 8,  total: 114 },
+        { rank: 10, player: "Jenny",      song: "Sweet Caroline (Remix)",                          artist: "DJ Otzi",                               pts3: 18, pts2: 21, pts1: 15, pts0: 11, total: 111 },
+        { rank: 11, player: "Ludy",       song: "Voice",                                           artist: "John Farnham",                          pts3: 22, pts2: 15, pts1: 14, pts0: 14, total: 110 },
+        { rank: 12, player: "Teresa",     song: "Celebration",                                     artist: "Cool & the Gang",                       pts3: 21, pts2: 15, pts1: 17, pts0: 12, total: 110 },
+        { rank: 13, player: "Harper",     song: "Kung Fu Fighting",                                artist: "Carl Douglas",                          pts3: 15, pts2: 21, pts1: 17, pts0: 12, total: 104 },
+        { rank: 14, player: "Cassandra",  song: "Chiquitita",                                      artist: "ABBA",                                  pts3: 17, pts2: 18, pts1: 13, pts0: 17, total: 100 },
+        { rank: 15, player: "Domenic",    song: "You Belong With Me",                              artist: "Taylor Swift",                          pts3: 17, pts2: 13, pts1: 21, pts0: 14, total: 98 },
+        { rank: 16, player: "Simon",      song: "Run to Paradise",                                 artist: "The Choirboys",                         pts3: 17, pts2: 12, pts1: 22, pts0: 14, total: 97 },
+        { rank: 17, player: "Cathy",      song: "Does Your Mother Know",                           artist: "ABBA",                                  pts3: 18, pts2: 12, pts1: 14, pts0: 21, total: 92 },
+        { rank: 18, player: "Evie",       song: "Evie (Let Your Hair Hang Down)",                  artist: "Steve Wright",                          pts3: 13, pts2: 15, pts1: 23, pts0: 14, total: 92 },
+        { rank: 19, player: "Jaxx",       song: "Conga",                                           artist: "Gloria Estefan",                        pts3: 15, pts2: 14, pts1: 16, pts0: 20, total: 89 },
+        { rank: 20, player: "Anthony",    song: "Old Time Rock n Roll",                            artist: "Bob Seger & The Silver Bullet Band",     pts3: 8,  pts2: 21, pts1: 19, pts0: 17, total: 85 },
+        { rank: 21, player: "Beau",       song: "Beds Are Burning",                                artist: "Midnight Oil",                          pts3: 11, pts2: 18, pts1: 16, pts0: 20, total: 85 },
+        { rank: 22, player: "Mia",        song: "Clap Your Hands",                                 artist: "Sia",                                   pts3: 4,  pts2: 24, pts1: 21, pts0: 16, total: 81 },
+        { rank: 23, player: "Bailey",     song: "Everything Is Awesome",                           artist: "Tegan and Sara",                        pts3: 11, pts2: 10, pts1: 20, pts0: 24, total: 73 },
+        { rank: 24, player: "Jessica",    song: "Return of the Mack",                              artist: "Mark Morrison",                         pts3: 10, pts2: 9,  pts1: 22, pts0: 24, total: 70 },
+        { rank: 25, player: "Johnny",     song: "Devil Went Down to Georgia",                      artist: "Charles Daniels Band",                  pts3: 10, pts2: 7,  pts1: 15, pts0: 33, total: 59 },
+        { rank: 26, player: "Alessandra", song: "Just Sing",                                       artist: "Trolls",                                pts3: 9,  pts2: 8,  pts1: 15, pts0: 33, total: 58 },
+        { rank: 27, player: "Lisa",       song: "Roam",                                            artist: "B52s",                                  pts3: 3,  pts2: 7,  pts1: 29, pts0: 26, total: 52 },
+        { rank: 28, player: "Emily",      song: "Jambo",                                           artist: "Takagi & Ketra, OMI, Giusy Ferreri",    pts3: 5,  pts2: 8,  pts1: 20, pts0: 32, total: 51 },
+        { rank: 29, player: "Josh",       song: "What a Fool Believes",                            artist: "The Doobie Brothers",                    pts3: 2,  pts2: 5,  pts1: 26, pts0: 32, total: 42 },
+        { rank: 30, player: "Michael",    song: "Charmless Man",                                   artist: "Blur",                                  pts3: 1,  pts2: 4,  pts1: 20, pts0: 40, total: 31 },
+        { rank: 31, player: "Sebastian",  song: "Happy Birthday To You",                           artist: "Yancy",                                 pts3: 0,  pts2: 3,  pts1: 20, pts0: 42, total: 26 },
+        { rank: 32, player: "Cos",        song: "-",                                               artist: "-",                                     pts3: 0,  pts2: 0,  pts1: 0,  pts0: 0,  total: 0 }
+      ],
+      2022: [
+        { rank: 1,  player: "Melissa",   song: "Don't Stop Me Now",                      artist: "Queen",                        pts3: 35, pts2: 19, pts1: 5,  pts0: 4,  total: 148 },
+        { rank: 2,  player: "Alycia",    song: "Bohemian Rhapsody",                      artist: "Queen",                        pts3: 33, pts2: 18, pts1: 7,  pts0: 5,  total: 142 },
+        { rank: 3,  player: "Teresa",    song: "Girls Just Wanna Have Fun",              artist: "Cyndi Lauper",                 pts3: 31, pts2: 20, pts1: 7,  pts0: 5,  total: 140 },
+        { rank: 4,  player: "Anthony",   song: "Everybody (Backstreet's Back)",          artist: "Backstreet Boys",              pts3: 30, pts2: 18, pts1: 10, pts0: 5,  total: 136 },
+        { rank: 5,  player: "Eva",       song: "I'm Still Standing",                     artist: "Elton John",                   pts3: 25, pts2: 22, pts1: 11, pts0: 5,  total: 130 },
+        { rank: 6,  player: "Simon",     song: "We Built This City",                     artist: "Starship",                     pts3: 26, pts2: 18, pts1: 12, pts0: 7,  total: 126 },
+        { rank: 7,  player: "Emily",     song: "Mr. Brightside",                         artist: "The Killers",                  pts3: 23, pts2: 22, pts1: 9,  pts0: 9,  total: 122 },
+        { rank: 8,  player: "Tony",      song: "YMCA",                                   artist: "The Village People",           pts3: 23, pts2: 19, pts1: 14, pts0: 7,  total: 121 },
+        { rank: 9,  player: "Fusco",     song: "Horses",                                 artist: "Daryl Braithwaite",            pts3: 20, pts2: 25, pts1: 10, pts0: 8,  total: 120 },
+        { rank: 10, player: "Isaac",     song: "Beat It",                                artist: "Michael Jackson",              pts3: 20, pts2: 23, pts1: 12, pts0: 8,  total: 118 },
+        { rank: 11, player: "Beau",      song: "Working Class Man",                      artist: "Jimmy Barnes",                 pts3: 16, pts2: 21, pts1: 20, pts0: 6,  total: 110 },
+        { rank: 12, player: "Jenny",     song: "Thriller",                               artist: "Michael Jackson",              pts3: 17, pts2: 22, pts1: 14, pts0: 10, total: 109 },
+        { rank: 13, player: "Joe",       song: "Smells Like Teen Spirit",                artist: "Nirvana",                      pts3: 19, pts2: 18, pts1: 15, pts0: 11, total: 108 },
+        { rank: 14, player: "Jessica",   song: "Larger than Life",                       artist: "Backstreet Boys",              pts3: 15, pts2: 21, pts1: 19, pts0: 8,  total: 106 },
+        { rank: 15, player: "Ludy",      song: "Jump",                                   artist: "Van Halen",                    pts3: 15, pts2: 23, pts1: 14, pts0: 11, total: 105 },
+        { rank: 16, player: "Marlie",    song: "My Girl",                                artist: "The Temptations",              pts3: 18, pts2: 16, pts1: 18, pts0: 11, total: 104 },
+        { rank: 17, player: "Harper",    song: "Girl on Fire",                           artist: "Alicia Keys",                  pts3: 16, pts2: 19, pts1: 18, pts0: 10, total: 104 },
+        { rank: 18, player: "Cassandra", song: "It's All Coming Back to Me Now",         artist: "Celine Dion",                  pts3: 17, pts2: 18, pts1: 15, pts0: 13, total: 102 },
+        { rank: 19, player: "Cathy",     song: "Xanadu",                                 artist: "Olivia Newton-John",           pts3: 18, pts2: 13, pts1: 20, pts0: 12, total: 100 },
+        { rank: 20, player: "Michael",   song: "What is Love?",                           artist: "Haddaway",                     pts3: 16, pts2: 16, pts1: 19, pts0: 12, total: 99 },
+        { rank: 21, player: "Amanda",    song: "Macarena",                               artist: "Los Del Rio",                  pts3: 11, pts2: 21, pts1: 17, pts0: 14, total: 92 },
+        { rank: 22, player: "Johnny",    song: "Ballroom Blitz",                         artist: "The Sweet",                    pts3: 11, pts2: 15, pts1: 18, pts0: 19, total: 81 },
+        { rank: 23, player: "Alessandra",song: "Could Have Been Me",                     artist: "Halsey",                       pts3: 6,  pts2: 20, pts1: 20, pts0: 17, total: 78 },
+        { rank: 24, player: "Sebastian", song: "Pressure Down",                          artist: "John Farnham",                 pts3: 9,  pts2: 14, pts1: 20, pts0: 20, total: 75 },
+        { rank: 25, player: "Domenic",   song: "Did Somebody Say Menulog?",              artist: "Katy Perry",                   pts3: 14, pts2: 6,  pts1: 16, pts0: 27, total: 70 },
+        { rank: 26, player: "Lisa",      song: "Better",                                 artist: "Screaming Jets",               pts3: 9,  pts2: 10, pts1: 23, pts0: 21, total: 70 },
+        { rank: 27, player: "Mia",       song: "Crazy Frog",                             artist: "Axel F",                       pts3: 10, pts2: 5,  pts1: 23, pts0: 25, total: 63 },
+        { rank: 28, player: "Cos",       song: "We're Flying High",                      artist: "West Coast Eagles",            pts3: 15, pts2: 4,  pts1: 10, pts0: 34, total: 63 },
+        { rank: 29, player: "Jaxx",      song: "My God",                                 artist: "Go Fish",                      pts3: 2,  pts2: 7,  pts1: 23, pts0: 31, total: 43 },
+        { rank: 30, player: "Bailey",    song: "Chihuahua",                              artist: "DJ Bobo",                      pts3: 2,  pts2: 5,  pts1: 21, pts0: 35, total: 37 },
+        { rank: 31, player: "Evie",      song: "Umpa Mumpa",                             artist: "Badanamu",                     pts3: 1,  pts2: 4,  pts1: 20, pts0: 38, total: 31 },
+        { rank: 32, player: "Josh",      song: "Big Enough",                             artist: "Kirin J Callinan feat. Jimmy Barnes", pts3: 0, pts2: 5, pts1: 21, pts0: 37, total: 31 },
+        { rank: 33, player: "Kayla",     song: "United States of Whatever",              artist: "Liam Lynch",                   pts3: 1,  pts2: 2,  pts1: 23, pts0: 37, total: 30 }
+      ],
+      2023: [
+        { rank: 1,  player: "Cassandra",  song: "Somebody to Love",                          artist: "Queen",                                   pts3: 38, pts2: 14, pts1: 9,  pts0: 4,  total: 151 },
+        { rank: 2,  player: "Domenic",    song: "Gimme Gimme Gimme",                         artist: "ABBA",                                    pts3: 35, pts2: 16, pts1: 9,  pts0: 5,  total: 146 },
+        { rank: 3,  player: "Tony",       song: "Uptown Girl",                               artist: "Billy Joel",                              pts3: 30, pts2: 21, pts1: 10, pts0: 4,  total: 142 },
+        { rank: 4,  player: "Joe",        song: "Viva La Vida",                              artist: "Coldplay",                                pts3: 28, pts2: 24, pts1: 9,  pts0: 4,  total: 141 },
+        { rank: 5,  player: "Jessica",    song: "The Best",                                  artist: "Tina Turner",                             pts3: 28, pts2: 19, pts1: 12, pts0: 6,  total: 134 },
+        { rank: 6,  player: "Johnny",     song: "I'm Gonna Be (500 Miles)",                  artist: "The Proclaimers",                         pts3: 27, pts2: 18, pts1: 13, pts0: 7,  total: 130 },
+        { rank: 7,  player: "Alycia",     song: "We Like to Party",                          artist: "Vengaboys",                               pts3: 27, pts2: 15, pts1: 15, pts0: 8,  total: 126 },
+        { rank: 8,  player: "Kayla",      song: "Spice Up Your Life",                        artist: "Spice Girls",                             pts3: 26, pts2: 16, pts1: 14, pts0: 9,  total: 124 },
+        { rank: 9,  player: "Emily",      song: "Billie Jean",                               artist: "Michael Jackson",                         pts3: 22, pts2: 21, pts1: 16, pts0: 6,  total: 124 },
+        { rank: 10, player: "Josh",       song: "September",                                 artist: "Earth, Wind and Fire",                    pts3: 22, pts2: 21, pts1: 14, pts0: 8,  total: 122 },
+        { rank: 11, player: "Jaxx",       song: "I Like to Move It",                         artist: "Madagascar",                              pts3: 16, pts2: 26, pts1: 17, pts0: 6,  total: 117 },
+        { rank: 12, player: "Fusco",      song: "Piano Man",                                 artist: "Billy Joel",                              pts3: 20, pts2: 19, pts1: 18, pts0: 8,  total: 116 },
+        { rank: 13, player: "Eva",        song: "I Was Made for Loving You",                 artist: "Kiss",                                    pts3: 24, pts2: 11, pts1: 21, pts0: 9,  total: 115 },
+        { rank: 14, player: "Isaac",      song: "Heya",                                      artist: "Outkast",                                 pts3: 20, pts2: 19, pts1: 16, pts0: 10, total: 114 },
+        { rank: 15, player: "Teresa",     song: "You Should Be Dancing",                     artist: "Bee Gees",                                pts3: 18, pts2: 22, pts1: 16, pts0: 9,  total: 114 },
+        { rank: 16, player: "Marlie",     song: "ABC",                                       artist: "The Jackson 5",                           pts3: 19, pts2: 18, pts1: 20, pts0: 8,  total: 113 },
+        { rank: 17, player: "Simon",      song: "Dancing in the Dark",                       artist: "Bruce Springsteen",                       pts3: 19, pts2: 17, pts1: 21, pts0: 8,  total: 112 },
+        { rank: 18, player: "Anthony",    song: "Break My Stride",                           artist: "Unique 2",                                pts3: 19, pts2: 22, pts1: 10, pts0: 14, total: 111 },
+        { rank: 19, player: "Melissa",    song: "Barbie Girl",                               artist: "Aqua",                                    pts3: 19, pts2: 17, pts1: 18, pts0: 11, total: 109 },
+        { rank: 20, player: "Harper",     song: "Shake It Off",                              artist: "Taylor Swift",                            pts3: 17, pts2: 24, pts1: 9,  pts0: 15, total: 108 },
+        { rank: 21, player: "Cathy",      song: "That's Still Rock N Roll To Me",            artist: "Billy Joel",                              pts3: 13, pts2: 16, pts1: 25, pts0: 11, total: 96 },
+        { rank: 22, player: "Amanda",     song: "When You Believe",                          artist: "Mariah Carey & Whitney Houston",          pts3: 11, pts2: 17, pts1: 24, pts0: 13, total: 91 },
+        { rank: 23, player: "Evie",       song: "Hey Baby",                                  artist: "DJ Otzi",                                 pts3: 14, pts2: 12, pts1: 20, pts0: 19, total: 86 },
+        { rank: 24, player: "Lisa",       song: "Gloria",                                    artist: "Laura Branigan",                          pts3: 9,  pts2: 22, pts1: 11, pts0: 23, total: 82 },
+        { rank: 25, player: "Jude",       song: "Zoba's Dance",                              artist: "LCD",                                     pts3: 12, pts2: 10, pts1: 22, pts0: 21, total: 78 },
+        { rank: 26, player: "Ludy",       song: "Owner of Lonely Heart",                     artist: "Yes",                                     pts3: 9,  pts2: 15, pts1: 21, pts0: 20, total: 78 },
+        { rank: 27, player: "Bailey",     song: "Iko Iko (My Bestie)",                       artist: "Justin Wellington, Small Jam",            pts3: 15, pts2: 8,  pts1: 14, pts0: 28, total: 75 },
+        { rank: 28, player: "Josiah",     song: "Coco Jamboo",                               artist: "Mr. President",                           pts3: 9,  pts2: 16, pts1: 14, pts0: 26, total: 73 },
+        { rank: 29, player: "Jenny",      song: "Born to Be Alive",                          artist: "Patrick Fernandez",                       pts3: 14, pts2: 6,  pts1: 16, pts0: 29, total: 70 },
+        { rank: 30, player: "Beau",       song: "I Thank God",                               artist: "Housefires and Jwlkers Worship",          pts3: 8,  pts2: 12, pts1: 19, pts0: 26, total: 67 },
+        { rank: 31, player: "Michael",    song: "Everything Now",                            artist: "Arcade Fire",                             pts3: 1,  pts2: 11, pts1: 22, pts0: 31, total: 47 },
+        { rank: 32, player: "Sebastian",  song: "Paw Patrol Theme",                          artist: "Paw Patrol",                              pts3: 8,  pts2: 3,  pts1: 16, pts0: 38, total: 46 },
+        { rank: 33, player: "Mia",        song: "Easy",                                      artist: "Ethan C. Davis",                          pts3: 1,  pts2: 7,  pts1: 22, pts0: 35, total: 39 },
+        { rank: 34, player: "Cos",        song: "Una Paloma Blanca",                         artist: "George Baker Selection",                  pts3: 3,  pts2: 6,  pts1: 17, pts0: 39, total: 38 },
+        { rank: 35, player: "Alessandra", song: "Can You Resist the Squish?",                artist: "The Squish",                              pts3: 0,  pts2: 4,  pts1: 11, pts0: 50, total: 19 }
+      ],
+      2024: [
+        { rank: 1,  player: "Domenic",    song: "Waterloo",                                 artist: "ABBA",                                      pts3: 44, pts2: 24, pts1: 12, pts0: 12, total: 192 },
+        { rank: 2,  player: "Teresa",     song: "(I've Had) The Time of My Life",           artist: "Bill Medley & Jennifer Warnes",             pts3: 34, pts2: 28, pts1: 23, pts0: 7,  total: 181 },
+        { rank: 3,  player: "Marlie",     song: "Party in the USA",                         artist: "Miley Cyrus",                                pts3: 33, pts2: 31, pts1: 17, pts0: 11, total: 178 },
+        { rank: 4,  player: "Cathy",      song: "Rolling in the Deep",                      artist: "Adele",                                      pts3: 29, pts2: 31, pts1: 20, pts0: 12, total: 169 },
+        { rank: 5,  player: "Emily",      song: "Voules Vouz",                              artist: "ABBA",                                      pts3: 33, pts2: 24, pts1: 17, pts0: 18, total: 164 },
+        { rank: 6,  player: "Lisa",       song: "Believe",                                  artist: "Cher",                                      pts3: 28, pts2: 27, pts1: 24, pts0: 13, total: 162 },
+        { rank: 7,  player: "Alessandra", song: "It’s Gonna Be Me",                         artist: "N'Sync",                                     pts3: 22, pts2: 34, pts1: 26, pts0: 10, total: 160 },
+        { rank: 8,  player: "Anthony",    song: "River Deep, Mountain High",                artist: "Celine Dion",                               pts3: 29, pts2: 19, pts1: 28, pts0: 16, total: 153 },
+        { rank: 9,  player: "Joe",        song: "TNT",                                      artist: "ACDC",                                      pts3: 26, pts2: 24, pts1: 22, pts0: 20, total: 148 },
+        { rank: 10, player: "Beau",       song: "Who Let the Dogs Out",                     artist: "Baha Men",                                  pts3: 25, pts2: 22, pts1: 24, pts0: 21, total: 143 },
+        { rank: 11, player: "Kayla",      song: "Hound Dog",                                artist: "Elvis Presley",                             pts3: 21, pts2: 26, pts1: 24, pts0: 21, total: 139 },
+        { rank: 12, player: "Cassandra",  song: "When We Were Young",                       artist: "Adele",                                     pts3: 19, pts2: 30, pts1: 22, pts0: 21, total: 139 },
+        { rank: 13, player: "Amanda",     song: "Jailhouse Rock",                           artist: "Elvis Presley",                             pts3: 22, pts2: 21, pts1: 27, pts0: 22, total: 135 },
+        { rank: 14, player: "Harper",     song: "The Climb",                                artist: "Miley Cyrus",                               pts3: 22, pts2: 21, pts1: 27, pts0: 22, total: 135 },
+        { rank: 15, player: "Simon",      song: "New Sensation",                            artist: "INXS",                                      pts3: 13, pts2: 30, pts1: 31, pts0: 18, total: 130 },
+        { rank: 16, player: "Johnny",     song: "Joker & the Thief",                        artist: "Wolfmother",                                pts3: 24, pts2: 14, pts1: 28, pts0: 26, total: 128 },
+        { rank: 17, player: "Melissa",    song: "Everybody Get Up",                         artist: "Five",                                      pts3: 17, pts2: 23, pts1: 30, pts0: 22, total: 127 },
+        { rank: 18, player: "Fusco",      song: "Kids",                                     artist: "MGMT",                                      pts3: 19, pts2: 21, pts1: 26, pts0: 26, total: 125 },
+        { rank: 19, player: "Jessica",    song: "Rhythm of My Heart",                       artist: "For King and Country",                      pts3: 16, pts2: 24, pts1: 27, pts0: 25, total: 123 },
+        { rank: 20, player: "Tony",       song: "Praise",                                   artist: "Elevation Worship",                         pts3: 21, pts2: 15, pts1: 26, pts0: 30, total: 119 },
+        { rank: 21, player: "Sebastian",  song: "I Believe I Can Fly",                      artist: "R. Kelly",                                  pts3: 14, pts2: 28, pts1: 21, pts0: 29, total: 119 },
+        { rank: 22, player: "Eva",        song: "Good Times",                               artist: "Jimmy Barnes, INXS",                        pts3: 10, pts2: 30, pts1: 28, pts0: 24, total: 118 },
+        { rank: 23, player: "Cos",        song: "Mary's Boy Child",                         artist: "Boney M",                                   pts3: 18, pts2: 17, pts1: 28, pts0: 29, total: 116 },
+        { rank: 24, player: "Isaac",      song: "Gangnam Style",                            artist: "Psy",                                       pts3: 16, pts2: 19, pts1: 28, pts0: 29, total: 114 },
+        { rank: 25, player: "Bailey",     song: "Hit the Road Jack",                        artist: "Throttle",                                  pts3: 9,  pts2: 23, pts1: 41, pts0: 19, total: 114 },
+        { rank: 26, player: "Michael",    song: "Too Sweet",                                artist: "Hozier",                                    pts3: 12, pts2: 23, pts1: 31, pts0: 26, total: 113 },
+        { rank: 27, player: "Jude",       song: "Bluey Theme Tune (Dance Remix)",           artist: "Bluey",                                     pts3: 14, pts2: 21, pts1: 23, pts0: 34, total: 107 },
+        { rank: 28, player: "Josh",       song: "What's Going On",                          artist: "4 Non Blondes",                             pts3: 13, pts2: 15, pts1: 35, pts0: 29, total: 104 },
+        { rank: 29, player: "Jaxx",       song: "Dance Mode",                               artist: "Bluey",                                     pts3: 14, pts2: 20, pts1: 17, pts0: 41, total: 99 },
+        { rank: 30, player: "Alycia",     song: "Hold On",                                  artist: "Wilson Phillips",                           pts3: 13, pts2: 17, pts1: 24, pts0: 38, total: 97 },
+        { rank: 31, player: "Evie",       song: "Peaches (Remix)",                          artist: "Super Mario Bros",                          pts3: 14, pts2: 11, pts1: 32, pts0: 35, total: 96 },
+        { rank: 32, player: "Josiah",     song: "Tarantella",                               artist: "Joel Fletcher, Sooshi Mango, Orkestrated",   pts3: 15, pts2: 13, pts1: 23, pts0: 41, total: 94 },
+        { rank: 33, player: "Mia",        song: "Peace Like a River",                       artist: "Listener Kids",                              pts3: 6,  pts2: 13, pts1: 30, pts0: 43, total: 74 },
+        { rank: 34, player: "Ludy",       song: "My Own Soul's Warning",                    artist: "The Killers",                                pts3: 6,  pts2: 9,  pts1: 36, pts0: 41, total: 72 },
+        { rank: 35, player: "Jenny",      song: "Last Thing on My Mind",                    artist: "Steps",                                      pts3: 3,  pts2: 8,  pts1: 42, pts0: 39, total: 67 }
+      ]
+    };
+
+    const yearThemes = {
+2025: {emoji:"🏰",themeName:"Disney",tagline:"A magical midnight – one song takes the crown."},
+      2019: { emoji: "🏝️", themeName: "Beach / Survivor", tagline: "Stranded on the NYE island – only one song gets rescued last." },
+      2020: { emoji: "🦠", themeName: "Covid / Hospital", tagline: "Lockdown party: the only safe place was the dancefloor." },
+      2021: { emoji: "🦸‍♂️", themeName: "Marvel", tagline: "Avengers assemble… but only one anthem gets the end-credits scene." },
+      2022: { emoji: "🏉", themeName: "AFL", tagline: "Four quarters of chaos, one song takes home the premiership." },
+      2023: { emoji: "🏛️", themeName: "Italian / Rome", tagline: "When in Rome, do as the DJs do – play bangers only." },
+      2024: { emoji: "🐔", themeName: "Farm / Chicken", tagline: "Barnyard bops and chicken-approved choons lead into midnight." }
+    };
+
+    /* 
+      GALLERY DATA
+      -------------
+      TODO: Replace the example URLs below with your own public links
+      (e.g. Google Photos, Google Drive, iCloud, etc).
+      - type: "image" or "video"
+      - url: where the media opens (full image / video / album)
+      - thumb: thumbnail image URL (if left empty, url is used as background)
+      - label: short caption
+    */
+    const yearGallery = {};
+
+    const years = Object.keys(countdownData).map(y => parseInt(y, 10)).sort((a,b) => a-b);
+    let currentYear = Math.max(...years);
+    let currentSort = "rank";
+
+    const yearNavEl     = document.getElementById("year-nav");
+    const yearEmojiEl   = document.getElementById("year-emoji");
+    const yearTitleEl   = document.getElementById("year-title");
+    const themeNameEl   = document.getElementById("theme-name");
+    const yearTaglineEl = document.getElementById("year-tagline");
+    const songsBodyEl   = document.getElementById("songs-body");
+    const sortSelectEl  = document.getElementById("sort-select");
+    const winnerSongEl  = document.getElementById("winner-song");
+    const winnerArtistEl= document.getElementById("winner-artist");
+    const winnerMetaEl  = document.getElementById("winner-meta");
+    const songCountEl   = document.getElementById("song-count");
+    const yearSummaryEl = document.getElementById("year-summary");
+    const hofGridEl     = document.getElementById("hof-grid");
+
+    const galleryTitleEl   = document.getElementById("gallery-title");
+    const galleryGridEl    = document.getElementById("gallery-grid");
+    const galleryEmptyEl   = document.getElementById("gallery-empty");
+
+    const playerPanelBackdrop = document.getElementById("player-panel-backdrop");
+    const playerPanelTitle    = document.getElementById("player-panel-title");
+    const playerPanelSubtitle = document.getElementById("player-panel-subtitle");
+    const playerSummaryEl     = document.getElementById("player-summary");
+    const playerTableBodyEl   = document.getElementById("player-table-body");
+    const playerPanelCloseBtn = document.getElementById("player-panel-close");
+
+    const allPlayerSongs = {};
+    years.forEach(year => {
+      const list = countdownData[year] || [];
+      list.forEach(entry => {
+        const name = entry.player;
+        if (!name) return;
+        if (!allPlayerSongs[name]) allPlayerSongs[name] = [];
+        allPlayerSongs[name].push({
+          year,
+          rank: entry.rank,
+          song: entry.song,
+          artist: entry.artist,
+          total: entry.total
+        });
+      });
+    });
+
+    function getTotalSongsCount() {
+      return years.reduce((sum, y) => sum + (countdownData[y]?.length || 0), 0);
+    }
+
+    function renderYearNav() {
+      yearNavEl.innerHTML = "";
+      years.forEach(y => {
+        const meta = yearThemes[y] || {};
+        const btn = document.createElement("button");
+        btn.dataset.year = y;
+        btn.innerHTML = `<span class="emoji">${meta.emoji || "🎵"}</span><span>${y}</span>`;
+        if (y === currentYear) btn.classList.add("active");
+        btn.addEventListener("click", () => {
+          currentYear = y;
+          document.querySelectorAll(".year-nav button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderYear();
+        });
+        yearNavEl.appendChild(btn);
+      });
+    }
+
+    function sortSongs(list) {
+      const data = [...list];
+      if (currentSort === "rank") {
+        data.sort((a,b) => (a.rank || 999) - (b.rank || 999));
+      } else if (currentSort === "totalDesc") {
+        data.sort((a,b) => (b.total || 0) - (a.total || 0));
+      } else if (currentSort === "playerAsc") {
+        data.sort((a,b) => (a.player || "").localeCompare(b.player || ""));
+      } else if (currentSort === "songAsc") {
+        data.sort((a,b) => (a.song || "").localeCompare(b.song || ""));
+      }
+      return data;
+    }
+
+    function renderGallery(year) {
+      const items = yearGallery[year] || [];
+      galleryTitleEl.textContent = `Gallery – ${year}`;
+      galleryGridEl.innerHTML = "";
+      if (!items.length) {
+        galleryGridEl.style.display = "none";
+        galleryEmptyEl.style.display = "block";
+        galleryEmptyEl.textContent = `No media added yet for ${year}.`;
+        return;
+      }
+      galleryGridEl.style.display = "grid";
+      galleryEmptyEl.style.display = "none";
+
+      items.forEach(item => {
+        const a = document.createElement("a");
+        a.href = item.url || "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "gallery-item";
+
+        const thumb = document.createElement("div");
+        thumb.className = "gallery-thumb";
+        const bg = item.thumb || item.url || "";
+        if (bg) {
+          thumb.style.backgroundImage = `url('${bg}')`;
+        }
+
+        const label = document.createElement("div");
+        label.className = "gallery-label";
+        const iconSpan = document.createElement("span");
+        iconSpan.className = "icon";
+        iconSpan.textContent = item.type === "video" ? "▶" : "📷";
+        const textSpan = document.createElement("span");
+        textSpan.textContent = item.label || (item.type === "video" ? "Video" : "Photo");
+
+        label.appendChild(iconSpan);
+        label.appendChild(textSpan);
+
+        a.appendChild(thumb);
+        a.appendChild(label);
+        galleryGridEl.appendChild(a);
+      });
+    }
+
+    function renderYear() {
+      const data = countdownData[currentYear] || [];
+      const theme = yearThemes[currentYear] || {};
+      yearEmojiEl.textContent = theme.emoji || "🎵";
+      yearTitleEl.textContent = currentYear + " Countdown";
+      themeNameEl.textContent = theme.themeName || "No theme set";
+      yearTaglineEl.textContent = theme.tagline || "";
+
+      yearSummaryEl.textContent = `${data.length} song${data.length === 1 ? "" : "s"} in the ${currentYear} countdown`;
+
+      const sorted = sortSongs(data);
+      songsBodyEl.innerHTML = "";
+      sorted.forEach(entry => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="rank">${entry.rank ?? ""}</td>
+          <td class="player">
+            ${entry.player
+              ? `<button type="button" class="player-link" data-player="${entry.player}">${entry.player}</button>`
+              : ""}
+          </td>
+          <td class="song-title">
+            <span class="title">${entry.song || ""}</span>
+            ${entry.artist ? `<span class="artist">by ${entry.artist}</span>` : ""}
+          </td>
+          <td class="small-num">${entry.pts3 ?? ""}</td>
+          <td class="small-num">${entry.pts2 ?? ""}</td>
+          <td class="small-num">${entry.pts1 ?? ""}</td>
+          <td class="small-num">${entry.pts0 ?? ""}</td>
+          <td class="total">${entry.total ?? ""}</td>
+        `;
+        tr.tabIndex = 0; tr.addEventListener("click", e => {if (!e.target.closest("button")) tr.classList.toggle("expanded")}); tr.addEventListener("keydown", e => {if(e.target===tr && (e.key==="Enter" || e.key===" ")) {e.preventDefault();tr.classList.toggle("expanded")}}); songsBodyEl.appendChild(tr);
+      });
+
+      let winner = null;
+      data.forEach(e => {
+        if (!winner) winner = e;
+        else {
+          if ((e.total || 0) > (winner.total || 0)) winner = e;
+          else if ((e.total || 0) === (winner.total || 0) && (e.rank || 999) < (winner.rank || 999)) {
+            winner = e;
+          }
+        }
+      });
+
+      if (winner) {
+        winnerSongEl.textContent = winner.song || "Unknown song";
+        winnerArtistEl.textContent = winner.artist ? `by ${winner.artist}` : "";
+        const player = winner.player ? `Chosen by ${winner.player}` : "Player unknown";
+        const pts = (winner.total != null) ? `${winner.total} points` : "score unknown";
+        winnerMetaEl.textContent = `${player} · ${pts}`;
+      } else {
+        winnerSongEl.textContent = "No data yet";
+        winnerArtistEl.textContent = "";
+        winnerMetaEl.textContent = "";
+      }
+
+      renderGallery(currentYear);
+    }
+
+    function renderHallOfFame() {
+      hofGridEl.innerHTML = "";
+      years.forEach(y => {
+        const data = countdownData[y] || [];
+        if (!data.length) return;
+        let winner = null;
+        data.forEach(e => {
+          if (!winner) winner = e;
+          else {
+            if ((e.total || 0) > (winner.total || 0)) winner = e;
+            else if ((e.total || 0) === (winner.total || 0) && (e.rank || 999) < (winner.rank || 999)) {
+              winner = e;
+            }
+          }
+        });
+        const theme = yearThemes[y] || {};
+        const card = document.createElement("div");
+        card.className = "hof-card";
+        card.innerHTML = `
+          <div class="hof-header">
+            <div class="hof-year">${theme.emoji || "🎵"} ${y}</div>
+            <div class="hof-theme">${(theme.themeName || "").toUpperCase()}</div>
+          </div>
+          <div class="hof-song">${winner.song || "Unknown song"}</div>
+          <div class="hof-meta">
+            ${winner.artist ? `by ${winner.artist}` : ""}
+            ${winner.player ? ` · chosen by ${winner.player}` : ""}
+            ${winner.total != null ? ` · ${winner.total} pts` : ""}
+          </div>
+        `;
+        hofGridEl.appendChild(card);
+      });
+    }
+
+    function openPlayerPanel(playerName) {
+      const songs = (allPlayerSongs[playerName] || []).slice().sort((a,b) => {
+        if (a.year !== b.year) return a.year - b.year;
+        return (a.rank || 999) - (b.rank || 999);
+      });
+
+      playerPanelTitle.textContent = playerName;
+      if (!songs.length) {
+        playerPanelSubtitle.textContent = "No songs found for this player.";
+        playerSummaryEl.textContent = "";
+        playerTableBodyEl.innerHTML = "";
+      } else {
+        const firstYear = songs[0].year;
+        const lastYear  = songs[songs.length - 1].year;
+        playerPanelSubtitle.textContent =
+          songs.length === 1
+            ? `1 song in ${firstYear}`
+            : `${songs.length} songs from ${firstYear}–${lastYear}`;
+        playerSummaryEl.textContent =
+          "Showing every song this player has entered in the NYE countdown, with year, rank and total points.";
+
+        playerTableBodyEl.innerHTML = "";
+        songs.forEach(entry => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${entry.year}</td>
+            <td class="num">#${entry.rank ?? "–"}</td>
+            <td>${entry.song || ""}</td>
+            <td>${entry.artist || ""}</td>
+            <td class="num">${entry.total ?? ""}</td>
+          `;
+          playerTableBodyEl.appendChild(tr);
+        });
+      }
+
+      playerPanelBackdrop.classList.add("active");
+      playerPanelBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closePlayerPanel() {
+      playerPanelBackdrop.classList.remove("active");
+      playerPanelBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    songsBodyEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".player-link");
+      if (!btn) return;
+      const name = btn.dataset.player;
+      if (!name) return;
+      openPlayerPanel(name);
+    });
+
+    playerPanelCloseBtn.addEventListener("click", closePlayerPanel);
+    playerPanelBackdrop.addEventListener("click", (e) => {
+      if (e.target === playerPanelBackdrop) {
+        closePlayerPanel();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePlayerPanel();
+    });
+
+    sortSelectEl.addEventListener("change", () => {
+      currentSort = sortSelectEl.value;
+      renderYear();
+    });
+
+    songCountEl.textContent = `Total songs: ${getTotalSongsCount()}`;
+
+    renderYearNav();
+    renderYear();
+    renderHallOfFame();
+  </script>
+</body>
+</html>
